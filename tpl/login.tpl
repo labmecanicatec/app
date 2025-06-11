@@ -89,7 +89,7 @@
                             {/if}
                         </div>
 
-                        <section class="d-flex justify-content-center flex-wrap gap-2 my-3 social-login">
+                        <section class="d-grid gap-2">
                             {if $AllowGoogleLogin}
                                 <a type="button" href="{$GoogleUrl|escape:'html'}" class="btn btn-outline-primary"><i
                                         class="bi bi-google me-1"></i>{translate key='SignInWith'}<span class="fw-medium">
@@ -98,7 +98,7 @@
                             {if $AllowMicrosoftLogin}
                                 <a type="button" href="{$MicrosoftUrl|escape:'html'}" class="btn btn-outline-primary"><i
                                         class="bi bi-microsoft me-1"></i>{translate key='SignInWith'}<span
-                                        class="fw-medium"> Microsoft</span></a>
+                                        class="fw-medium"> {translate key='InstitutionalAccount'}</span></a>
                             {/if}
                             {if $AllowFacebookLogin}
                                 <a type="button" href="{$FacebookUrl|escape:'html'}" class="btn btn-outline-primary"><i
@@ -115,6 +115,8 @@
                                     class="btn btn-outline-primary">{translate key='SignInWith'}<span class="fw-medium">
                                         {$Oauth2Name|escape:'html':'UTF-8':false}</span></a>
                             {/if}
+                            <a type="button" href="view-schedule.php" class="btn btn-primary" role="button"><i
+                                    class="bi bi-calendar3 me-1"></i>{translate key='ViewSchedule'}</a>
                         </section>
                         {if $facebookError}
                             <p class="text-center my-3">
@@ -131,17 +133,17 @@
                         </div>
                     {/if}
                     {if count($Languages) > 1}
-                    <div id="change-language" class="text-end">
-                        <a type="button" class="link-primary" data-bs-toggle="collapse"
-                            data-bs-target="#change-language-options"><span><i class="bi bi-globe-americas"></i></span>
-                            {translate key=ChangeLanguage}
-                        </a>
-                        <div id="change-language-options" class="collapse">
-                            <select {formname key=LANGUAGE} class="form-select form-select-sm" id="languageDropDown">
-                                {object_html_options options=$Languages key='GetLanguageCode' label='GetDisplayName' selected=$SelectedLanguage}
-                            </select>
+                        <div id="change-language" class="text-end">
+                            <a type="button" class="link-primary" data-bs-toggle="collapse"
+                                data-bs-target="#change-language-options"><span><i class="bi bi-globe-americas"></i></span>
+                                {translate key=ChangeLanguage}
+                            </a>
+                            <div id="change-language-options" class="collapse">
+                                <select {formname key=LANGUAGE} class="form-select form-select-sm" id="languageDropDown">
+                                    {object_html_options options=$Languages key='GetLanguageCode' label='GetDisplayName' selected=$SelectedLanguage}
+                                </select>
+                            </div>
                         </div>
-                    </div>
                     {/if}
                 </div>
             </div>
