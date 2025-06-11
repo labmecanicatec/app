@@ -14,9 +14,16 @@ RewriteRule (^|/)\.(?!well-known/) - [F]
 RewriteRule ^(vendor|node_modules|tpl_c|var)(/|$) - [F]
 RewriteRule ^(composer\.(json|lock)|package(-lock)?\.json)$ - [F]
 
-# Redirect requests that are not already under /Web to /Web.
-RewriteCond %{REQUEST_URI} !^/Web(/|$)
-RewriteRule ^(.*)$ /Web/$1 [R=301,L]
+# Redirect requests that are not already under Web/ to Web/, keeping the URL
+# path the application is served from: / at the document root, /reservas/ in
+# a subfolder, or an Alias. That base is worked out from the request (the part
+# of REQUEST_URI before the path this .htaccess sees), so no RewriteBase is
+# needed. A relative substitution cannot be used here: with [R] Apache would
+# prefix it with the directory's filesystem path.
+RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+RewriteRule ^(.*)$ - [E=LB_BASE:%1]
+RewriteRule ^Web(/|$) - [L]
+RewriteRule ^(.*)$ %{ENV:LB_BASE}Web/$1 [R=301,L]
 
 #Header Set Access-Control-Allow-Origin "*"
 #Header add Access-Control-Allow-Headers "origin, x-requested-with, content-type"

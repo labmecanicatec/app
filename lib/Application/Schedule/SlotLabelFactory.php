@@ -85,11 +85,11 @@ class SlotLabelFactory
         $shouldHideUser = $shouldHideUser || $hideUser;
 
         if ($shouldHideDetails) {
-            return '';
+            // return '';
         }
 
         if (!$shouldHideReservations && !$this->user->IsLoggedIn()) {
-            return '';
+            //return '';
         }
 
         if (
@@ -256,9 +256,9 @@ class SlotLabelFactory
     }
 
     /**
-    * Gets the resources the user has permissions (full access and view only permissions)
-    * This is used to block a user from seeing reservation details if he has no permissions to it's resources
-    */
+     * Gets the resources the user has permissions (full access and view only permissions)
+     * This is used to block a user from seeing reservation details if he has no permissions to it's resources
+     */
     private function UserResourcePermissions($userId)
     {
         $resourceRepo = new ResourceRepository();
