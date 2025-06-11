@@ -68,7 +68,7 @@
                         {translate key=$RepeatOptions[$RepeatType]['key']}
                         {if $IsRecurring}
                             <div class="repeat-details">
-                                <label class="fw-bold">{translate key='RepeatEveryPrompt'}</label> {$RepeatInterval}
+                                <label class="fw-bold">{translate key='RepeatEveryPrompt'}</label>{$RepeatInterval}
                                 {$RepeatOptions[$RepeatType]['everyKey']}
                                 {if $RepeatMonthlyType neq ''}
                                     ({$RepeatMonthlyType})
