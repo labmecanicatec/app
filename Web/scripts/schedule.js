@@ -912,51 +912,6 @@ function Schedule(opts, resourceGroups) {
     });
   };
 
-  this.toggleResourceFilter = function () {
-    var shown = false;
-
-    function hide() {
-      shown = false;
-      $('#reservations-left').addClass('d-none');
-      $('#reservations').removeClass('col-md-10').addClass('col-md-12');
-      $('#restore-sidebar').removeClass('bi-chevron-double-left');
-      $('#restore-sidebar').addClass('bi-chevron-double-right');
-
-      localStorage.setItem('hide-sidebar-status', true);
-    }
-
-    function show() {
-      shown = true;
-      $('#reservations-left').removeClass('d-none');
-      $('#reservations').addClass('col-md-10').removeClass('col-md-12');
-      $('#restore-sidebar').removeClass('bi-chevron-double-right');
-      $('#restore-sidebar').addClass('bi-chevron-double-left');
-
-      localStorage.removeItem('hide-sidebar-status');
-    }
-
-    function toggle() {
-      if (shown) {
-        hide();
-      } else {
-        show();
-      }
-
-      renderEvents(true);
-    }
-
-    $('.toggle-sidebar').on('click', function (e) {
-      e.preventDefault();
-      toggle();
-    });
-
-    var hideSidebar = localStorage.getItem('hide-sidebar-status');
-    show();
-    if (hideSidebar) {
-      hide();
-    }
-  };
-
   function initReservable() {
     let selectingTds = false;
     const reservations = $('#reservations');
@@ -1197,8 +1152,6 @@ function Schedule(opts, resourceGroups) {
         }
       }
     });
-
-    this.toggleResourceFilter();
   };
 
   function selectOwner(ui, textbox) {

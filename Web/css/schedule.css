@@ -314,14 +314,6 @@ div.legend {
   color: var(--label-text-on-light);
 }
 
-.reservations-left-header {
-  font-size: 1.3em;
-}
-
-.reservations-left-content {
-  padding: 10px;
-}
-
 ul.jqtree-tree .jqtree-title-button-left {
   margin-bottom: 6px;
 }
@@ -353,13 +345,11 @@ ul.jqtree-tree .jqtree-toggler {
   text-align: center;
 }
 
-@media only screen and (min-width: 768px) {
-  #reservations-left {
-    position: -webkit-sticky;
-    position: sticky;
-    top: 50px;
-    z-index: 100;
-  }
+/* The filter drawer keeps its backdrop (a click outside closes it) but without Bootstrap's blur
+   and tint, so the schedule stays readable behind it. Bootstrap has no class for this. */
+#reservations-left {
+  --bs-drawer-backdrop-blur: 0px;
+  --bs-drawer-backdrop-opacity: 0%;
 }
 
 #reservations-left .btn {
@@ -411,7 +401,6 @@ img.schedule_icon {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 101;
-  display: inline-block;
 }
 
 .reservations.mobile .reserved {
@@ -422,13 +411,14 @@ img.schedule_icon {
   margin: 1px;
 }
 
+/*
 .no-resource-warning {
   padding: 10px;
   -webkit-border-radius: 2px;
   -moz-border-radius: 2px;
   border-radius: 2px;
 }
-
+*/
 #showFullWeek {
   display: block;
 }
