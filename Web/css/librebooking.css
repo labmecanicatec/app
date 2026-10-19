@@ -12,49 +12,49 @@
   --label-text-on-dark: #ffffff;
 }
 
-[data-bs-theme='default'] {
+[data-lb-theme='default'] {
   --primary: #2b6b6b;
   --primary-hover: color-mix(in oklab, var(--primary) 80%, black);
   --primary-disabled: color-mix(in oklab, var(--primary) 40%, white);
   --text-color-btn: #ffffff;
 }
 
-[data-bs-theme='dimgray'] {
+[data-lb-theme='dimgray'] {
   --primary: #4d5a5a;
   --primary-hover: color-mix(in oklab, var(--primary) 80%, black);
   --primary-disabled: color-mix(in oklab, var(--primary) 40%, white);
   --text-color-btn: #ffffff;
 }
 
-[data-bs-theme='dark_red'] {
+[data-lb-theme='dark_red'] {
   --primary: #6b2d3a;
   --primary-hover: color-mix(in oklab, var(--primary) 80%, black);
   --primary-disabled: color-mix(in oklab, var(--primary) 40%, white);
   --text-color-btn: #ffffff;
 }
 
-[data-bs-theme='dark_green'] {
+[data-lb-theme='dark_green'] {
   --primary: #0d4d2e;
   --primary-hover: color-mix(in oklab, var(--primary) 80%, black);
   --primary-disabled: color-mix(in oklab, var(--primary) 40%, white);
   --text-color-btn: #ffffff;
 }
 
-[data-bs-theme='french_blue'] {
+[data-lb-theme='french_blue'] {
   --primary: #0072b5;
   --primary-hover: color-mix(in oklab, var(--primary) 80%, black);
   --primary-disabled: color-mix(in oklab, var(--primary) 40%, white);
   --text-color-btn: #ffffff;
 }
 
-[data-bs-theme='cake_blue'] {
+[data-lb-theme='cake_blue'] {
   --primary: #003873;
   --primary-hover: #002042;
   --primary-disabled: #909090;
   --text-color-btn: #ffffff;
 }
 
-[data-bs-theme='orange'] {
+[data-lb-theme='orange'] {
   --primary: #b05e2a;
   --primary-hover: color-mix(in oklab, var(--primary) 80%, black);
   --primary-disabled: color-mix(in oklab, var(--primary) 40%, white);
