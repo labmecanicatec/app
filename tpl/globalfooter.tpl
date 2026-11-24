@@ -31,7 +31,7 @@
 					aria-label="{translate key=Close}"></button>
 			</div>
 		</div>
-		{* Messages shared by every PopoverEditControl editor of the page (popover-edit.js) *}
+		{* Messages shared by the popovers of the page (popover-edit.js, userPopup.js) *}
 		<div id="popoverEditMessages" hidden
 			{foreach ['required' => 'PopoverRequiredError', 'invalid-integer' => 'PopoverInvalidIntegerError',
 				'invalid-number' => 'PopoverInvalidNumberError', 'save-error' => 'PopoverSaveError',
@@ -39,7 +39,7 @@
 				'rich-text-unavailable' => 'PopoverRichTextUnavailable',
 				'suggestion-required' => 'PopoverSuggestionRequired',
 				'suggestions-hint' => 'PopoverSuggestionsHint',
-				'accept' => 'Accept', 'cancel' => 'Cancel'] as $name => $key}
+				'accept' => 'Accept', 'cancel' => 'Cancel', 'working' => 'Working'] as $name => $key}
 				{capture assign=popoverMessage}{translate key=$key}{/capture}
 				data-{$name}="{$popoverMessage|escape:'html'}"
 			{/foreach}></div>
