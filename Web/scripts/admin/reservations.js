@@ -127,8 +127,8 @@ function ReservationManagement(opts, approval) {
     });
 
     elements.reservationTable.find('tr.editable').each(function () {
-      var refNum = $(this).attr('data-refnum');
-      $(this).find('.reservationTitle').attachReservationPopup(refNum, options.popupUrl);
+      var refNum = this.getAttribute('data-refnum');
+      window.attachReservationPopup(this.querySelector('.reservationTitle'), refNum, options.popupUrl);
     });
 
     elements.statusOptions.change(function (e) {
