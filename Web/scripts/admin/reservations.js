@@ -82,10 +82,12 @@ function ReservationManagement(opts, approval) {
     });
 
     elements.reservationTable.on('click', 'tr.editable', function (e) {
+      // The Responsive expand control (td.dtr-control) moves to the first visible column
       if (
         $(e.target).hasClass('action') ||
         $(e.target).hasClass('user') ||
-        $(e.target).closest('td').hasClass('action')
+        $(e.target).closest('td').hasClass('action') ||
+        $(e.target).closest('td').hasClass('dtr-control')
       ) {
         e.stopPropagation();
         return;
@@ -125,7 +127,7 @@ function ReservationManagement(opts, approval) {
     function setCurrentReservationInformation(td) {
       var tr = td.parents('tr');
       var referenceNumber = tr.attr('data-refnum');
-      var reservationId = tr.find('.id').text();
+      var reservationId = tr.attr('data-id');
       setActiveReferenceNumber(referenceNumber);
       setActiveReservationId(reservationId);
       elements.referenceNumberList.val(referenceNumber);

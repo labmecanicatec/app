@@ -659,6 +659,13 @@ class SmartyPage extends Smarty
     public function CreateDataTable(array $params, Template $template): string
     {
         $tableId = $params['tableId'];
+        // listHiddenNodes moves the real cell nodes into the expanded child row. The
+        // default renderer (listHidden) rebuilds them from the HTML captured when the
+        // table was created, so inline editors (x-editable, popover editor, flatpickr)
+        // lose their values, event handlers and state, and their ids get duplicated.
+        $responsive = !empty($params['responsive'])
+            ? '{ details: { renderer: DataTable.Responsive.renderer.listHiddenNodes() } }'
+            : 'false';
         $searchText = $this->Resources->GetString('Filter');
         $NoResultsFoundText = $this->Resources->GetString('NoResultsFound');
         $copyText = $this->Resources->GetString('Copy');
@@ -684,6 +691,7 @@ class SmartyPage extends Smarty
                 "searching": false,
                 "dom": \'<"d-flex justify-content-center flex-wrap"B><"d-flex justify-content-between flex-wrap mt-2"fil>rt<"d-flex justify-content-center"i><"d-flex justify-content-center"p><"clear">\',
                 ' . $pagination . '
+                "responsive": ' . $responsive . ',
                 "language": {
                     search: "' . $searchText . '",
                     info: "' . $infoText . '",
