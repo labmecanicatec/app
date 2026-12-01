@@ -528,18 +528,55 @@ span.searchclear-label {
   color: var(--primary);
 }
 
-.resource-draggable {
-  cursor: move;
-  border: solid 1px transparent;
-  padding: 3px;
+.group-column-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
-.resource-draggable:hover {
-  border: dotted 1px #666;
+.resource-list-items {
+  display: grid;
+  gap: 0.25rem;
+  max-height: 420px;
+  overflow-y: auto;
 }
 
-.drop-resource {
-  background-color: #fffcd3;
+.resource-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-body-bg);
+}
+
+.resource-item .resource-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.resource-item .resource-group-count {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* Bootstrap has no cursor utilities: clicking a name does nothing, only the toggler and the
+   buttons in the row act. */
+#group-tree .jqtree-element {
+  cursor: default;
+}
+
+#group-tree li:not(.group-resource) > .jqtree-element:hover {
+  background-color: var(--bs-tertiary-bg);
+}
+
+/* Theme colour: text-primary follows Bootstrap's blue, not the LibreBooking theme. */
+#group-tree li:not(.group-resource) > .jqtree-element > .jqtree-title {
+  color: var(--primary);
 }
 
 .jqtree-tree a,
@@ -559,7 +596,8 @@ ul.jqtree-tree .group-resource .jqtree-title {
 }
 
 #manage-resource-groups-container {
-  max-width: 700px;
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 .availability-highlighter {
