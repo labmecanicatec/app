@@ -458,9 +458,9 @@ class sr_sr extends en_gb
         $strings['TallScheduleDisplay'] = 'Koristi POVIŠENI prikaz rasporeda';
         $strings['WideScheduleDisplay'] = 'Koristi PROŠIRENI prikaz rasporeda';
         $strings['CondensedWeekScheduleDisplay'] = 'Koristi SUŽENI prikaz rasporeda';
-        $strings['ResourceGroupHelp1'] = 'Povuci i pusti resurse za reorganizaciju.';
-        $strings['ResourceGroupHelp2'] = 'Desni klik na ime grupe resursa za dodatne opcije.';
-        $strings['ResourceGroupHelp3'] = 'Povuci i pusti resurse za dodavanje u grupu.';
+        $strings['ResourceGroupHelp1'] = 'Za dodatne opcije koristite dugme za izmenu pored imena grupe resursa.';
+        $strings['ResourceGroupHelp2'] = 'Za dodavanje resursa u grupu ili njihovo uklanjanje koristite opciju dodavanja resursa u meniju za izmenu grupe.';
+        $strings['ResourceGroupHelp3'] = 'Za premeštanje grupe u drugu grupu koristite opciju premeštanja u meniju za izmenu grupe.';
         $strings['ResourceGroupWarning'] = 'Ako koristite grupe resursa, svaki resurs mora biti dodat u najmanje jednu grupu. Nedodeljeni resursi ne mogu se rezervisati.';
         $strings['ResourceType'] = 'TIP resursa';
         $strings['AppliesTo'] = 'Odnosi se na';

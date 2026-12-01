@@ -466,9 +466,9 @@ class ar extends en_us
         $strings['TallScheduleDisplay'] = 'استخدم عرض الجدول الزمني الطويل';
         $strings['WideScheduleDisplay'] = 'استخدم عرض الجدول الزمني الواسع';
         $strings['CondensedWeekScheduleDisplay'] = 'استخدم عرض جدول الأسبوع المكثف';
-        $strings['ResourceGroupHelp1'] = 'اسحب مجموعات الموارد وأفلتها لإعادة تنظيمها.';
-        $strings['ResourceGroupHelp2'] = 'انقر بزر الماوس الأيمن فوق اسم مجموعة الموارد للحصول على إجراءات إضافية.';
-        $strings['ResourceGroupHelp3'] = 'اسحب الموارد وأفلتها لإضافتها إلى المجموعات.';
+        $strings['ResourceGroupHelp1'] = 'استخدم زر التحرير بجوار اسم مجموعة الموارد للحصول على إجراءات إضافية.';
+        $strings['ResourceGroupHelp2'] = 'لإضافة موارد إلى مجموعة أو إزالتها منها، استخدم خيار إضافة الموارد في قائمة التحرير الخاصة بالمجموعة.';
+        $strings['ResourceGroupHelp3'] = 'لنقل مجموعة إلى داخل مجموعة أخرى، استخدم خيار التحريك في قائمة التحرير الخاصة بالمجموعة.';
         $strings['ResourceGroupWarning'] = 'في حالة استخدام مجموعات الموارد ، يجب تعيين كل مورد لمجموعة واحدة على الأقل. لن يتم حجز الموارد غير المعينة.';
         $strings['ResourceType'] = 'نوع المورد';
         $strings['AppliesTo'] = 'ينطبق على';

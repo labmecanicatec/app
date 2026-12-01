@@ -461,9 +461,9 @@ class da_da extends en_gb
         $strings['TallScheduleDisplay'] = 'Brug høj visning';
         $strings['WideScheduleDisplay'] = 'Brug bred visning';
         $strings['CondensedWeekScheduleDisplay'] = 'Brug komprimeret ugevisning';
-        $strings['ResourceGroupHelp1'] = 'Flyt rundt på facilitetsgrupper ved at hjælp af træk og slip.';
-        $strings['ResourceGroupHelp2'] = 'Højreklik på en facilitets gruppenavn, for at se flere muligheder';
-        $strings['ResourceGroupHelp3'] = 'Træk og slip faciliteter for at tilføje dem til grupper';
+        $strings['ResourceGroupHelp1'] = 'Brug redigeringsknappen ved siden af en facilitets gruppenavn for at se flere muligheder.';
+        $strings['ResourceGroupHelp2'] = 'For at tilføje faciliteter til en gruppe eller fjerne dem skal du bruge funktionen til at tilføje faciliteter i gruppens redigeringsmenu.';
+        $strings['ResourceGroupHelp3'] = 'For at placere en gruppe i en anden gruppe skal du bruge flyt-funktionen i gruppens redigeringsmenu.';
         $strings['ResourceGroupWarning'] = 'Hvis du bruger facilitetsgrupper, skal hver facilitet være tilknyttet mindst én gruppe. Faciliteter, som ikke er tilknyttet en gruppe, kan ikke reserveres';
         $strings['ResourceType'] = 'Facilitetstype';
         $strings['AppliesTo'] = 'Gælder for';

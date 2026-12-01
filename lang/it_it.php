@@ -433,9 +433,9 @@ class it_it extends en_gb
         $strings['TallScheduleDisplay'] = 'Visualizzazione allungata';
         $strings['WideScheduleDisplay'] = 'Visualizzazione allargata';
         $strings['CondensedWeekScheduleDisplay'] = 'Visualizzazione settimana condensata';
-        $strings['ResourceGroupHelp1'] = 'Trascina i gruppi di risorse per riorganizzare.';
-        $strings['ResourceGroupHelp2'] = 'Fai clic con il pulsante destro sul nome del gruppo di risorse per ulteriori azioni.';
-        $strings['ResourceGroupHelp3'] = 'Trascina le risorse per aggiungerle ai gruppi.';
+        $strings['ResourceGroupHelp1'] = 'Usa il pulsante di modifica accanto al nome del gruppo di risorse per ulteriori azioni.';
+        $strings['ResourceGroupHelp2'] = 'Per aggiungere risorse a un gruppo o rimuoverle, usa l\'opzione di aggiunta risorse nel menu di modifica del gruppo.';
+        $strings['ResourceGroupHelp3'] = 'Per spostare un gruppo all\'interno di un altro, usa l\'opzione di spostamento nel menu di modifica del gruppo.';
         $strings['ResourceGroupWarning'] = 'Se usi i gruppi di risorse, ogni risorsa deve essere assegnata ad almeno un gruppo. Le risorse non assegnate non possono essere utilizzate nelle prenotazioni.';
         $strings['ResourceType'] = 'Tipo risorsa';
         $strings['AppliesTo'] = 'Si applica a';

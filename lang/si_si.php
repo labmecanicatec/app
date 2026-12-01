@@ -441,9 +441,9 @@ class si_si extends en_gb
         $strings['TallScheduleDisplay'] = 'Uporabi visok prikaz urnika';
         $strings['WideScheduleDisplay'] = 'Uporabi širok prikaz urnika';
         $strings['CondensedWeekScheduleDisplay'] = 'Uporabi prikaz urnika s skrčenimi tedni';
-        $strings['ResourceGroupHelp1'] = 'Za ponovno organizacijo povleci in spusti skupino virov.';
-        $strings['ResourceGroupHelp2'] = 'Desni klik na ime skupine virov prikaže dodatne akcije.';
-        $strings['ResourceGroupHelp3'] = 'Za dodajanje virov v skupine, jih povlecite in spustite.';
+        $strings['ResourceGroupHelp1'] = 'Za dodatne akcije uporabite gumb za urejanje ob imenu skupine virov.';
+        $strings['ResourceGroupHelp2'] = 'Če želite skupini dodati vire ali jih odstraniti, uporabite možnost dodajanja virov v meniju za urejanje skupine.';
+        $strings['ResourceGroupHelp3'] = 'Če želite skupino premakniti v drugo skupino, uporabite možnost premikanja v meniju za urejanje skupine.';
         $strings['ResourceGroupWarning'] = 'Če uporabljate skupine virov, mora biti vsak vir dodeljen najmanj eni skupini. Nedodeljenih virov ni možno rezervirati.';
         $strings['ResourceType'] = 'Tip vira';
         $strings['AppliesTo'] = 'Velja za';

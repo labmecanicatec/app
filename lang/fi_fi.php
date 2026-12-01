@@ -444,9 +444,9 @@ class fi_fi extends en_gb
         $strings['TallScheduleDisplay'] = 'Käytä korkeaa kalenterinäyttöä';
         $strings['WideScheduleDisplay'] = 'Käytä leveää kalenterinäyttöä';
         $strings['CondensedWeekScheduleDisplay'] = 'Käytä tiivistetyä viikkonäyttöä';
-        $strings['ResourceGroupHelp1'] = 'Vedä ja pudota resurssiryhmiä järjestääksesi uudelleen.';
-        $strings['ResourceGroupHelp2'] = 'Klikkaa oikealla resurssiryhmänimeä muita toimenpiteitä varten.';
-        $strings['ResourceGroupHelp3'] = 'Vedä ja pudota tiloja lisätäksesi ne ryhmiin.';
+        $strings['ResourceGroupHelp1'] = 'Käytä resurssiryhmän nimen vieressä olevaa muokkauspainiketta muita toimenpiteitä varten.';
+        $strings['ResourceGroupHelp2'] = 'Voit lisätä ryhmään resursseja tai poistaa niitä ryhmän muokkausvalikon resurssien lisäystoiminnolla.';
+        $strings['ResourceGroupHelp3'] = 'Voit siirtää ryhmän toisen ryhmän sisään ryhmän muokkausvalikon siirtotoiminnolla.';
         $strings['ResourceGroupWarning'] = 'Jos käytät resurssiryhmiä, liitä jokainen resurssi ainakin yhteen ryhmään. Muuten niitä ei voi varata.';
         $strings['ResourceType'] = 'Resurssityyppi';
         $strings['AppliesTo'] = 'Koskee';

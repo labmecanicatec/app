@@ -475,9 +475,9 @@ class sv_sv extends en_gb
         $strings['TallScheduleDisplay'] = 'Använd hög visning av schemat';
         $strings['WideScheduleDisplay'] = 'Använd bred visning av schemat';
         $strings['CondensedWeekScheduleDisplay'] = 'Använd komprimerad veckovisning av schemat';
-        $strings['ResourceGroupHelp1'] = 'Dra och släpp resursgrupper för att ändra ordningen.';
-        $strings['ResourceGroupHelp2'] = 'Högerklicka på ett gruppnamn för fler åtgärder.';
-        $strings['ResourceGroupHelp3'] = 'Dra och släpp resurser för att lägga till dem i grupper.';
+        $strings['ResourceGroupHelp1'] = 'Använd redigeringsknappen bredvid ett resursgruppnamn för fler åtgärder.';
+        $strings['ResourceGroupHelp2'] = 'Använd lägg till resurser i gruppens redigeringsmeny för att lägga till eller ta bort resurser i en grupp.';
+        $strings['ResourceGroupHelp3'] = 'Använd flytta i gruppens redigeringsmeny för att placera en grupp i en annan grupp.';
         $strings['ResourceGroupWarning'] = 'Om resursgrupper används måste varje resurs tillhöra minst en grupp. Resurser som inte tillhör någon grupp går inte att boka.';
         $strings['ResourceType'] = 'Resurstyp';
         $strings['AppliesTo'] = 'Gäller för';

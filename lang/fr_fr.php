@@ -438,9 +438,9 @@ class fr_fr extends en_gb
         $strings['TallScheduleDisplay'] = 'Afficher le planning en mode étroit';
         $strings['WideScheduleDisplay'] = 'Afficher le planning en mode large';
         $strings['CondensedWeekScheduleDisplay'] = 'Afficher le planning de la semaine en mode compact';
-        $strings['ResourceGroupHelp1'] = 'Faire un glisser/déposer pour réorganiser les groupes des ressources.';
-        $strings['ResourceGroupHelp2'] = 'Faire un clic droit sur le nom d\'un groupe pour effectuer des actions supplémentaires.';
-        $strings['ResourceGroupHelp3'] = 'Faire un glisser/déposer sur une ressource pour l\'ajouter à un groupe.';
+        $strings['ResourceGroupHelp1'] = 'Utiliser le bouton de modification à côté du nom d\'un groupe pour effectuer des actions supplémentaires.';
+        $strings['ResourceGroupHelp2'] = 'Pour ajouter des ressources à un groupe ou les en retirer, utiliser l\'option d\'ajout de ressources du menu de modification du groupe.';
+        $strings['ResourceGroupHelp3'] = 'Pour placer un groupe dans un autre groupe, utiliser l\'option de déplacement du menu de modification du groupe.';
         $strings['ResourceGroupWarning'] = 'Si des groupes sont utilisés pour les ressources, chaque ressource doit être associée à au moins un groupe. Les ressources non associées ne peuvent pas être réservées.';
         $strings['ResourceType'] = 'Type de ressources';
         $strings['AppliesTo'] = 'Appliquer à';

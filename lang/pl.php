@@ -471,9 +471,9 @@ class pl extends en_gb
         $strings['TallScheduleDisplay'] = 'Układ wysoki';
         $strings['WideScheduleDisplay'] = 'Układ szeroki';
         $strings['CondensedWeekScheduleDisplay'] = 'Układ dopasowany tygodniowy';
-        $strings['ResourceGroupHelp1'] = 'Przeciągaj grupy zasobów, aby zmienić ich porządek.';
-        $strings['ResourceGroupHelp2'] = 'Kliknij prawym przyciskiem myszy na grupę zasobu, aby zobaczyć dodatkowe opcje.';
-        $strings['ResourceGroupHelp3'] = 'Przeciągaj zasoby, aby dodać je do grup.';
+        $strings['ResourceGroupHelp1'] = 'Użyj przycisku edycji obok nazwy grupy zasobów, aby zobaczyć dodatkowe opcje.';
+        $strings['ResourceGroupHelp2'] = 'Aby dodać zasoby do grupy lub je z niej usunąć, użyj opcji dodawania zasobów w menu edycji grupy.';
+        $strings['ResourceGroupHelp3'] = 'Aby przenieść grupę do innej grupy, użyj opcji przenoszenia w menu edycji grupy.';
         $strings['ResourceGroupWarning'] = 'Każdy zasób musi być przypisany do co najmniej jednej grupy. Nieprzypisane zasoby nie będą mogły być rezerwowane.';
         $strings['ResourceType'] = 'Typ zasobu';
         $strings['AppliesTo'] = 'Dotyczy';

@@ -432,9 +432,9 @@ class pt_br extends en_gb
         $strings['TallScheduleDisplay'] = 'Utilizar a exibição cd agenda vertical';
         $strings['WideScheduleDisplay'] = 'Utilizar a exibição de agenda horizontal';
         $strings['CondensedWeekScheduleDisplay'] = 'Utilizar a exibição de agenda condensada';
-        $strings['ResourceGroupHelp1'] = 'Arraste e solte um grupo de recursos para reorganizá-los.';
-        $strings['ResourceGroupHelp2'] = 'Clique com o botão direito no nome de um grupo de recursos para exibir ações adicionais.';
-        $strings['ResourceGroupHelp3'] = 'Arraste e solte recursos para adicioná-los aos grupos.';
+        $strings['ResourceGroupHelp1'] = 'Use o botão de edição ao lado do nome de um grupo de recursos para exibir ações adicionais.';
+        $strings['ResourceGroupHelp2'] = 'Para adicionar ou remover recursos de um grupo, use a opção de adicionar recursos no menu de edição do grupo.';
+        $strings['ResourceGroupHelp3'] = 'Para colocar um grupo dentro de outro, use a opção de mover no menu de edição do grupo.';
         $strings['ResourceGroupWarning'] = 'Se estiver usando grupos de recursos, cada recurso deve estar atribuído em pelo menos um grupo. Recursos não atribuídos não poderão ser reservados.';
         $strings['ResourceType'] = 'Tipo de recurso';
         $strings['AppliesTo'] = 'Aplica-se a';

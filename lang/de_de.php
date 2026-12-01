@@ -474,9 +474,9 @@ class de_de extends en_gb
         $strings['TallScheduleDisplay'] = 'Terminplan im Hochformat';
         $strings['WideScheduleDisplay'] = 'Terminplan im Querformat';
         $strings['CondensedWeekScheduleDisplay'] = 'Verkürzte Wochenplan-Anzeige';
-        $strings['ResourceGroupHelp1'] = 'Mit Drag & Drop Ressourcengruppen reorganisieren.';
-        $strings['ResourceGroupHelp2'] = ' Rechtsklick auf einen Ressourcengruppennamen für weitere Aktionen.';
-        $strings['ResourceGroupHelp3'] = 'Mit Drag & Drop Ressourcen zu Gruppen hinzufügen.';
+        $strings['ResourceGroupHelp1'] = 'Für weitere Aktionen die Bearbeiten-Schaltfläche neben einem Ressourcengruppennamen verwenden.';
+        $strings['ResourceGroupHelp2'] = 'Um Ressourcen zu einer Gruppe hinzuzufügen oder daraus zu entfernen, die Option zum Hinzufügen von Ressourcen im Bearbeiten-Menü der Gruppe verwenden.';
+        $strings['ResourceGroupHelp3'] = 'Um eine Gruppe in eine andere Gruppe zu verschieben, die Option zum Verschieben im Bearbeiten-Menü der Gruppe verwenden.';
         $strings['ResourceGroupWarning'] = 'Bei Verwendung von Ressourcengruppen muss jede Ressource zumindest einer Gruppe zugeordnet werden. Nicht zugeordnete Ressourcen können nicht reserviert werden.';
         $strings['ResourceType'] = 'Ressourcentyp';
         $strings['AppliesTo'] = 'Betrifft';

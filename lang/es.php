@@ -436,9 +436,12 @@ class es extends en_gb
         $strings['TallScheduleDisplay'] = 'Usar la vista de programación alargada';
         $strings['WideScheduleDisplay'] = 'Usar la vista de programación ancha';
         $strings['CondensedWeekScheduleDisplay'] = 'Usar la vista de programación de semana condensada';
-        $strings['ResourceGroupHelp1'] = 'Arrastra los grupos de recursos a organizar.';
-        $strings['ResourceGroupHelp2'] = 'Haz clic con el botón derecho sobre el nombre de un grupo de recursos para acciones adicionales.';
-        $strings['ResourceGroupHelp3'] = 'Arrastra los recursos para agregarlos a los grupos.';
+        $strings['ResourceGroupHelp1'] = 'Usa el botón de editar junto al nombre de un grupo de recursos para ver acciones adicionales.';
+        $strings['ResourceGroupHelp2'] = 'Para agregar recursos a un grupo o quitarlos, usa la opción de agregar recursos en el menú de editar del grupo.';
+        $strings['ResourceGroupHelp3'] = 'Para colocar un grupo dentro de otro, usa la opción de mover en el menú de editar del grupo.';
+        $strings['SearchResources'] = 'Buscar recursos';
+        $strings['NotInAnyGroup'] = 'Sin grupo';
+        $strings['TopLevelGroup'] = 'Primer nivel';
         $strings['ResourceGroupWarning'] = 'Si usas los grupos de recursos, cada recurso debe estar asignado al menos a un grupo. Los recursos no asignados no estarán disponibles para ser reservados.';
         $strings['ResourceType'] = 'Tipo de recurso';
         $strings['AppliesTo'] = 'Aplica a';

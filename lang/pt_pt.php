@@ -730,9 +730,9 @@ class pt_pt extends en_gb
         $strings['ResourceColor'] = 'Cor do recurso';
         $strings['ResourceDisplayPrompt'] = 'Recurso a exibir';
         $strings['ResourceFilter'] = 'Filtro de recursos';
-        $strings['ResourceGroupHelp1'] = 'Arrastar e largar grupos de recursos para reorganizar.';
-        $strings['ResourceGroupHelp2'] = 'Clique com o botão do lado direito num nome de grupo de recursos para ações adicionais.';
-        $strings['ResourceGroupHelp3'] = 'Arraste e largue recursos para os adicionar a grupos';
+        $strings['ResourceGroupHelp1'] = 'Utilize o botão de edição junto ao nome de um grupo de recursos para ações adicionais.';
+        $strings['ResourceGroupHelp2'] = 'Para adicionar ou remover recursos de um grupo, utilize a opção de adicionar recursos no menu de edição do grupo.';
+        $strings['ResourceGroupHelp3'] = 'Para colocar um grupo dentro de outro, utilize a opção de mover no menu de edição do grupo.';
         $strings['ResourceGroupWarning'] = 'Se estiver a utilizar grupos de recursos, cada recurso deve ser atribuído a pelo menos um grupo. Recursos não atribuídos não poderão ser reservados.';
         $strings['ResourceGroups'] = 'Grupo de recursos';
         $strings['ResourceImages'] = 'Imagens dos recursos';

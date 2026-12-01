@@ -481,9 +481,9 @@ class th_th extends en_gb
         $strings['TallScheduleDisplay'] = 'ใช้การแสดงตารางการจองแบบสูง';
         $strings['WideScheduleDisplay'] = 'ใช้การแสดงตารางการจองแบบกว้าง';
         $strings['CondensedWeekScheduleDisplay'] = 'ใช้การแสดงตารางการจองในสัปดาห์แบบย่อ';
-        $strings['ResourceGroupHelp1'] = 'ลากและวางกลุ่มทรัพยากรเพื่อจัดระเบียบใหม่';
-        $strings['ResourceGroupHelp2'] = 'คลิกขวาที่ชื่อกลุ่มทรัพยากรเพื่อดำเนินการเพิ่มเติม';
-        $strings['ResourceGroupHelp3'] = 'ลากและวางทรัพยากรเพื่อเพิ่มลงในกลุ่ม';
+        $strings['ResourceGroupHelp1'] = 'ใช้ปุ่มแก้ไขข้างชื่อกลุ่มทรัพยากรเพื่อดำเนินการเพิ่มเติม';
+        $strings['ResourceGroupHelp2'] = 'หากต้องการเพิ่มหรือลบทรัพยากรในกลุ่ม ให้ใช้ตัวเลือกเพิ่มทรัพยากรในเมนูแก้ไขของกลุ่ม';
+        $strings['ResourceGroupHelp3'] = 'หากต้องการย้ายกลุ่มไปไว้ในกลุ่มอื่น ให้ใช้ตัวเลือกย้ายในเมนูแก้ไขของกลุ่ม';
         $strings['ResourceGroupWarning'] = 'ถ้าใช้กลุ่มทรัพยากรแต่ละทรัพยากรต้องถูกกำหนดให้กับกลุ่มอย่างน้อยหนึ่งกลุ่ม ทรัพยากรที่ไม่ได้กำหนดกลุ่มจะไม่สามารถถูกจองได้';
         $strings['ResourceType'] = 'ประเภทของทรัพยากร';
         $strings['AppliesTo'] = 'นำไปใช้กับ';

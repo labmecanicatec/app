@@ -469,9 +469,9 @@ class ja_jp extends en_gb
         $strings['TallScheduleDisplay'] = '縦長表示を使用';
         $strings['WideScheduleDisplay'] = '幅広表示を使用';
         $strings['CondensedWeekScheduleDisplay'] = '圧縮した週表示を使用';
-        $strings['ResourceGroupHelp1'] = 'ドラッグ＆ドロップで配置を変更。';
-        $strings['ResourceGroupHelp2'] = '右クリックで更なる操作。';
-        $strings['ResourceGroupHelp3'] = 'ドラッグ＆ドロップでリソースをグループに追加。';
+        $strings['ResourceGroupHelp1'] = 'リソースグループ名の横にある編集ボタンから、その他の操作を行えます。';
+        $strings['ResourceGroupHelp2'] = 'グループにリソースを追加または削除するには、グループの編集メニューにあるリソースの追加を使用します。';
+        $strings['ResourceGroupHelp3'] = 'グループを別のグループの中に移動するには、グループの編集メニューにある移動を使用します。';
         $strings['ResourceGroupWarning'] = 'リソースグループを使用する場合、それぞれのリソースは少なくとも一つのグループに割り当てられていなくてはなりません。割り当てられていないリソースは予約することが出来ません。';
         $strings['ResourceType'] = 'リソースタイプ';
         $strings['AppliesTo'] = '右記へ適用';

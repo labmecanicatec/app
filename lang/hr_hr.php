@@ -431,9 +431,9 @@ class hr_hr extends en_gb
         $strings['TallScheduleDisplay'] = 'Koristi poviseni prikaz rasporeda';
         $strings['WideScheduleDisplay'] = 'Koristi prosireni prikaz rasporeda';
         $strings['CondensedWeekScheduleDisplay'] = 'Koristi stisnuti prikaz rasporeda';
-        $strings['ResourceGroupHelp1'] = 'Povuci i pusti resurse za reorganizaciju.';
-        $strings['ResourceGroupHelp2'] = 'Desni klik na ime grupe resursa za dodatne opcije.';
-        $strings['ResourceGroupHelp3'] = 'Povuci i pusti resurse za dodavanje u grupu.';
+        $strings['ResourceGroupHelp1'] = 'Za dodatne opcije koristite gumb za uređivanje pored imena grupe resursa.';
+        $strings['ResourceGroupHelp2'] = 'Za dodavanje resursa u grupu ili njihovo uklanjanje koristite opciju dodavanja resursa u izborniku za uređivanje grupe.';
+        $strings['ResourceGroupHelp3'] = 'Za premještanje grupe u drugu grupu koristite opciju premještanja u izborniku za uređivanje grupe.';
         $strings['ResourceGroupWarning'] = 'Ako koristite grupe resursa, svaki resurs mora biti dodan u najmanje jednu grupu. Nedodjeljeni resursi ne mogu se rezervirati.';
         $strings['ResourceType'] = 'Tip resursa';
         $strings['AppliesTo'] = 'Odnosi se na';
