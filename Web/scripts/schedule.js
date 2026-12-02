@@ -13,6 +13,15 @@ function Schedule(opts, resourceGroups) {
   const ScheduleTall = '2';
   const ScheduleCondensed = '3';
 
+  // Phones: reservations are not re-rendered when the width changes there
+  const MOBILE_MEDIA_QUERY = 'only screen and (max-width: 760px)';
+  // Matches .schedule-layout in schedule.css: from here on the filter sits beside the schedule
+  const FILTER_BESIDE_SCHEDULE_MEDIA_QUERY = '(min-width: 768px)';
+  const RESIZE_RENDER_DELAY_MS = 150;
+  // Longer than the filter's width transition, in case the width ends up unchanged
+  const FILTER_RESIZING_TIMEOUT_MS = 1000;
+  const HIDE_FILTER_STORAGE_KEY = 'hide-sidebar-status';
+
   // Labels mix values stored HTML-encoded and raw, so escape without re-encoding entities
   function escapeLabel(label) {
     return String(label ?? '')
@@ -50,15 +59,7 @@ function Schedule(opts, resourceGroups) {
     this.initNavigation();
     addNumericalIdsToRows();
 
-    $(window).on(
-      'resize',
-      _.debounce(function () {
-        const isMobile = window.matchMedia('only screen and (max-width: 760px)').matches;
-        if (!isMobile) {
-          renderEvents(true);
-        }
-      }, 1000)
-    );
+    observeScheduleWidth();
 
     setInterval(function () {
       renderEvents(true);
@@ -912,50 +913,90 @@ function Schedule(opts, resourceGroups) {
     });
   };
 
+  /**
+   * Shows or hides the resource filter. Beside the schedule (md and up) its
+   * column shrinks to 0 and the schedule takes the whole width; below md it is
+   * hidden. One class on .schedule-layout holds the state; observeScheduleWidth()
+   * re-renders the reservations when the schedule's width changes.
+   */
   this.toggleResourceFilter = function () {
-    var shown = false;
-
-    function hide() {
-      shown = false;
-      $('#reservations-left').addClass('d-none');
-      $('#reservations').removeClass('col-md-10').addClass('col-md-12');
-      $('#restore-sidebar').removeClass('bi-chevron-double-left');
-      $('#restore-sidebar').addClass('bi-chevron-double-right');
-
-      localStorage.setItem('hide-sidebar-status', true);
+    const layout = document.querySelector('.schedule-layout');
+    if (!layout) {
+      return;
     }
+    const filterBesideSchedule = window.matchMedia(FILTER_BESIDE_SCHEDULE_MEDIA_QUERY);
+    const toggles = document.querySelectorAll('.toggle-sidebar');
+    const toggleIcon = document.getElementById('restore-sidebar');
 
-    function show() {
-      shown = true;
-      $('#reservations-left').removeClass('d-none');
-      $('#reservations').addClass('col-md-10').removeClass('col-md-12');
-      $('#restore-sidebar').removeClass('bi-chevron-double-right');
-      $('#restore-sidebar').addClass('bi-chevron-double-left');
-
-      localStorage.removeItem('hide-sidebar-status');
-    }
-
-    function toggle() {
-      if (shown) {
-        hide();
-      } else {
-        show();
+    function setCollapsed(collapsed) {
+      layout.classList.toggle('filter-collapsed', collapsed);
+      toggles.forEach(function (toggle) {
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+      if (toggleIcon) {
+        toggleIcon.classList.toggle('bi-chevron-double-right', collapsed);
+        toggleIcon.classList.toggle('bi-chevron-double-left', !collapsed);
       }
 
-      renderEvents(true);
+      if (collapsed) {
+        localStorage.setItem(HIDE_FILTER_STORAGE_KEY, true);
+      } else {
+        localStorage.removeItem(HIDE_FILTER_STORAGE_KEY);
+      }
     }
 
-    $('.toggle-sidebar').on('click', function (e) {
+    function onToggleClick(e) {
       e.preventDefault();
-      toggle();
+
+      if (filterBesideSchedule.matches) {
+        // The schedule's width animates: hide the reservations until they are re-rendered
+        layout.classList.add('filter-resizing');
+        setTimeout(function () {
+          layout.classList.remove('filter-resizing');
+        }, FILTER_RESIZING_TIMEOUT_MS);
+      }
+
+      setCollapsed(!layout.classList.contains('filter-collapsed'));
+    }
+
+    toggles.forEach(function (toggle) {
+      toggle.addEventListener('click', onToggleClick);
     });
 
-    var hideSidebar = localStorage.getItem('hide-sidebar-status');
-    show();
-    if (hideSidebar) {
-      hide();
-    }
+    setCollapsed(Boolean(localStorage.getItem(HIDE_FILTER_STORAGE_KEY)));
   };
+
+  /**
+   * Reservations are positioned in px from the table cells, so they are
+   * re-rendered whenever the schedule's width changes: a window resize, the
+   * filter collapsing or expanding (and its animation), zoom, a scrollbar.
+   */
+  function observeScheduleWidth() {
+    const schedule = document.getElementById('reservations');
+    if (!schedule) {
+      return;
+    }
+    const layout = schedule.closest('.schedule-layout');
+    let width = schedule.clientWidth;
+
+    const rerender = _.debounce(function () {
+      if (!window.matchMedia(MOBILE_MEDIA_QUERY).matches) {
+        renderEvents(true);
+      }
+      if (layout) {
+        layout.classList.remove('filter-resizing');
+      }
+    }, RESIZE_RENDER_DELAY_MS);
+
+    new ResizeObserver(function () {
+      // Rendering changes the schedule's height, never its width: only width changes count
+      if (schedule.clientWidth === width) {
+        return;
+      }
+      width = schedule.clientWidth;
+      rerender();
+    }).observe(schedule);
+  }
 
   function initReservable() {
     let selectingTds = false;

@@ -282,17 +282,19 @@
             {/block}
 
             <div>
-                <a href="#" title="Show Reservation Filter" class="toggle-sidebar link-primary"><i
+                <a href="#" title="Show Reservation Filter" class="toggle-sidebar link-primary"
+                    aria-controls="reservations-left" aria-expanded="true"><i
                         class="bi bi-funnel-fill me-1"></i>{translate key=ResourceFilter}
                     <i id="restore-sidebar" class="bi bi-chevron-double-right"></i></a>
             </div>
-            <div class="row g-2">
-                <div id="reservations-left" class="col-md-2 col-sm-12">
+            <div class="schedule-layout">
+                <div id="reservations-left">
                     <div class="card h-100">
                         <div
                             class="reservations-left-header card-header d-flex justify-content-between align-items-center px-3 py-2">
                             <h5 class="card-title text-center mb-0">{translate key=Filter}</h5>
-                            <a href="#" class="toggle-sidebar link-primary" title="Hide Reservation Filter">
+                            <a href="#" class="toggle-sidebar link-primary" title="Hide Reservation Filter"
+                                aria-controls="reservations-left" aria-expanded="true">
                                 <i class="bi bi-x-circle-fill"></i>
                                 <span class="visually-hidden">Hide Reservation Filter</span>
                             </a>
@@ -378,7 +380,7 @@
                     </div>
                 </div>
 
-                <div id="reservations" class="col-md-10 col-sm-12">
+                <div id="reservations">
                     {block name="reservations"}
                         {include file="Schedule/schedule-reservations-grid.tpl" }
                     {/block}

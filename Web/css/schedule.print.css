@@ -7,6 +7,11 @@
   display: none;
 }
 
+/* The filter column is hidden: give the schedule the whole width */
+.schedule-layout {
+  display: block;
+}
+
 @media print {
   a[href]:after {
     content: '' !important;

@@ -322,6 +322,69 @@ div.legend {
   padding: 10px;
 }
 
+/* Filter and schedule side by side. The schedule is the 1fr column, so
+   collapsing the filter widens it; schedule.js re-renders the reservations
+   whenever the schedule's width changes. */
+.schedule-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+@media (width <= 767.98px) {
+  .schedule-layout.filter-collapsed #reservations-left {
+    display: none;
+  }
+}
+
+/* Collapsing shrinks the filter column to 0 instead of removing it, so the
+   schedule keeps its column and the width change can animate */
+@media (width >= 768px) {
+  .schedule-layout {
+    --filter-width: 220px;
+
+    grid-template-columns: var(--filter-width) minmax(0, 1fr);
+    transition:
+      grid-template-columns 0.2s ease,
+      column-gap 0.2s ease;
+  }
+
+  .schedule-layout #reservations-left {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .schedule-layout.filter-collapsed {
+    --filter-width: 0px;
+
+    column-gap: 0;
+  }
+
+  .schedule-layout.filter-collapsed #reservations-left {
+    visibility: hidden;
+  }
+}
+
+@media (width >= 1200px) {
+  .schedule-layout {
+    --filter-width: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schedule-layout {
+    transition: none;
+  }
+}
+
+/* Reservations are placed in px from the table cells, so they are hidden while
+   the width animates and shown again once schedule.js has re-rendered them */
+.schedule-layout.filter-resizing #reservations .event,
+.schedule-layout.filter-resizing #reservations .condensed-event,
+.schedule-layout.filter-resizing #reservations .buffer {
+  visibility: hidden;
+}
+
 ul.jqtree-tree .jqtree-title-button-left {
   margin-bottom: 6px;
 }
