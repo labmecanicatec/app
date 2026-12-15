@@ -21,8 +21,8 @@
 
 	<div class="modal fade" id="addAttributeDialog" tabindex="-1" role="dialog" aria-labelledby="addLabel"
 		aria-hidden="true">
-		<div class="modal-dialog">
-			<form id="addAttributeForm" ajaxAction="{ManageAttributesActions::AddAttribute}" method="post">
+		<form id="addAttributeForm" ajaxAction="{ManageAttributesActions::AddAttribute}" method="post">
+			<div class="modal-dialog modal-dialog-scrollable">
 				<input type="hidden" {formname key=ATTRIBUTE_CATEGORY} id="addCategory" value="" />
 
 				<div class="modal-content">
@@ -68,12 +68,8 @@
 
 							<div class="attributeSortOrder form-group mb-2">
 								<label class="fw-bold" for="ATTRIBUTE_SORT_ORDER">{translate key=SortOrder}</label>
-								<input type="number" class="form-control" min="0" {formname key=ATTRIBUTE_SORT_ORDER}
+								<input type="number" class="form-control form-control-sm" min="0" {formname key=ATTRIBUTE_SORT_ORDER}
 									maxlength=3 id="ATTRIBUTE_SORT_ORDER" />
-							</div>
-
-							<div class="attributeUnique form-group">
-								{include file='Admin/Attributes/entity_picker_field.tpl' id='appliesTo' inputsId='addAttributeEntityIds' titleKey='AppliesTo' formName=FormKeys::ATTRIBUTE_ENTITY}
 							</div>
 
 							<div class="attributeRequired form-group">
@@ -108,6 +104,10 @@
 								</div>
 							</div>
 
+							<div class="attributeUnique form-group">
+								{include file='Admin/Attributes/entity_picker_field.tpl' id='appliesTo' inputsId='addAttributeEntityIds' titleKey='AppliesTo' formName=FormKeys::ATTRIBUTE_ENTITY}
+							</div>
+
 							<div class="secondaryEntities d-none form-group">
 								<div class="form-check">
 									<input type="checkbox" class="limitScope form-check-input"
@@ -122,7 +122,7 @@
 							<div class="attributeSecondary d-none form-group">
 								<label for="attributeSecondaryCategory"
 									class="visually-hidden">{translate key=Category}</label>
-								<select class="secondaryAttributeCategory form-select"
+								<select class="secondaryAttributeCategory form-select form-select-sm"
 									{formname key=ATTRIBUTE_SECONDARY_CATEGORY} id="attributeSecondaryCategory">
 									<option value="{CustomAttributeCategory::USER}">{translate key=User}</option>
 									<option value="{CustomAttributeCategory::RESOURCE}">{translate key=Resource}
@@ -142,15 +142,15 @@
 						{indicator}
 					</div>
 				</div>
-			</form>
-		</div>
+			</div>
+		</form>
 		{include file='Admin/Attributes/entity_picker.tpl' id='addEntityPicker'}
 	</div>
 
 	<div class="modal fade" id="editAttributeDialog" tabindex="-1" role="dialog" aria-labelledby="editLabel"
 		aria-hidden="true">
-		<div class="modal-dialog">
-			<form id="editAttributeForm" ajaxAction="{ManageAttributesActions::UpdateAttribute}" method="post">
+		<form id="editAttributeForm" ajaxAction="{ManageAttributesActions::UpdateAttribute}" method="post">
+			<div class="modal-dialog modal-dialog-scrollable">
 				<div class="modal-content">
 					<div class="modal-header">
 						<h5 class="modal-title" id="editLabel">{translate key=EditAttribute}</h5>
@@ -191,12 +191,8 @@
 
 							<div class="form-group attributeSortOrder mb-2">
 								<label class="fw-bold" for="editAttributeSortOrder">{translate key=SortOrder}</label>
-								<input type="number" class="form-control" min="0" {formname key=ATTRIBUTE_SORT_ORDER}
+								<input type="number" class="form-control form-control-sm" min="0" {formname key=ATTRIBUTE_SORT_ORDER}
 									id="editAttributeSortOrder" />
-							</div>
-
-							<div class="form-group attributeUnique">
-								{include file='Admin/Attributes/entity_picker_field.tpl' id='editAppliesTo' inputsId='editAttributeEntityIds' titleKey='AppliesTo' formName=FormKeys::ATTRIBUTE_ENTITY}
 							</div>
 
 							<div class="form-group attributeRequired">
@@ -232,6 +228,10 @@
 								</div>
 							</div>
 
+							<div class="form-group attributeUnique">
+								{include file='Admin/Attributes/entity_picker_field.tpl' id='editAppliesTo' inputsId='editAttributeEntityIds' titleKey='AppliesTo' formName=FormKeys::ATTRIBUTE_ENTITY}
+							</div>
+
 							<div class="form-group secondaryEntities d-none">
 								<div class="form-check">
 									<input type="checkbox" class="limitScope form-check-input"
@@ -247,7 +247,7 @@
 							<div class="form-group attributeSecondary d-none">
 								<label for="editAttributeSecondaryCategory"
 									class="visually-hidden">{translate key=Category}</label>
-								<select class="secondaryAttributeCategory form-select"
+								<select class="secondaryAttributeCategory form-select form-select-sm"
 									{formname key=ATTRIBUTE_SECONDARY_CATEGORY} id="editAttributeSecondaryCategory">
 									<option value="{CustomAttributeCategory::USER}">{translate key=User}</option>
 									<option value="{CustomAttributeCategory::RESOURCE}">{translate key=Resource}
@@ -268,8 +268,8 @@
 						{indicator}
 					</div>
 				</div>
-			</form>
-		</div>
+			</div>
+		</form>
 		{include file='Admin/Attributes/entity_picker.tpl' id='editEntityPicker'}
 	</div>
 

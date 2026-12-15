@@ -728,6 +728,13 @@ input.mid-number {
   color: var(--primary);
 }
 
+/* A <form> between .modal and .modal-dialog has no height, so the height of
+   .modal-dialog-scrollable (a percentage) does not limit the dialog. Size it
+   on the viewport, as Bootstrap does on the full-screen .modal */
+.modal > form > .modal-dialog-scrollable {
+  height: calc(100dvh - var(--bs-modal-margin) * 2);
+}
+
 /* The entity picker is a <dialog> with the classes of a Bootstrap modal: it
    takes the --bs-modal-* variables from the modal it is opened from, and
    these rules stand for .modal-dialog, .modal-lg, .modal-dialog-scrollable
