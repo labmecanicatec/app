@@ -548,19 +548,21 @@ span.searchclear-label {
   }
 }
 
-.group-resources-body {
+/* Dialogs that choose several items from a list with a search box, such as
+   "Add resources" of the resource groups page */
+.selection-body {
   height: min(28rem, 60vh);
 }
 
-.group-resources-list {
+.selection-list {
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
 }
 
-.group-resources-list label {
+.selection-list label {
   cursor: pointer;
 }
 
-.group-resources-list label:hover {
+.selection-list label:hover {
   background-color: var(--bs-tertiary-bg);
 }
 

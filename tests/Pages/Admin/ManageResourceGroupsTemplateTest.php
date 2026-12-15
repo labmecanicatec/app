@@ -93,7 +93,7 @@ class ManageResourceGroupsTemplateTest extends TestBase
         $this->assertSame(
             1,
             $xpath->query(
-                expression: $dialog . '/*[contains(@class, "group-resources-toolbar")]//*[@id="groupResourcesSearch"]'
+                expression: $dialog . '/*[contains(@class, "selection-toolbar")]//*[@id="groupResourcesSearch"]'
             )->length
         );
         $this->assertSame(

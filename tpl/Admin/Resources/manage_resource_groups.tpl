@@ -160,7 +160,7 @@
 					<h5 class="modal-title" id="groupResourcesDialogLabel">{translate key=AddResources} <span class="group-dialog-name fw-normal text-body-secondary"></span></h5>
 					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{translate key=Close}"></button>
 				</div>
-				<div class="group-resources-toolbar d-flex flex-wrap flex-shrink-0 align-items-center gap-2 px-3 py-2 border-bottom">
+				<div class="selection-toolbar d-flex flex-wrap flex-shrink-0 align-items-center gap-2 px-3 py-2 border-bottom">
 					<label for="groupResourcesSearch" class="visually-hidden">{translate key=SearchResources}</label>
 					<input type="search" id="groupResourcesSearch" class="form-control form-control-sm flex-fill w-auto"
 						placeholder="{translate key=SearchResources}" autocomplete="off" />
@@ -178,8 +178,8 @@
 					</div>
 					<span class="small text-body-secondary ms-auto" id="groupResourcesCount"></span>
 				</div>
-				<div class="modal-body group-resources-body">
-					<div class="group-resources-list d-grid row-gap-1 column-gap-2" id="groupResourcesList"></div>
+				<div class="modal-body selection-body">
+					<div class="selection-list d-grid row-gap-1 column-gap-2" id="groupResourcesList"></div>
 					<div role="status">
 						<p class="small text-body-secondary mt-2 d-none" id="groupResourcesEmpty">
 							{translate key=NoResultsFound}</p>
