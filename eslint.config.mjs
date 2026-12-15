@@ -24,6 +24,10 @@ export default [
         html2canvas: 'readonly',
         DataTable: 'readonly',
 
+        // Entity picker (admin/entity-picker.js)
+        EntityPicker: 'readonly',
+        EntitySelectionField: 'readonly',
+
         // Core utilities (phpscheduleit.js)
         startsWith: 'readonly',
         createCookie: 'readonly',

@@ -73,9 +73,7 @@
 							</div>
 
 							<div class="attributeUnique form-group">
-								<label for="addAttributeEntityId">{translate key=AppliesTo}</label>
-								<a href="#" id="appliesTo" class="link-primary">{translate key=All}</a>
-								<div class="appliesToId" id="addAttributeEntityId" style="display:none;"></div>
+								{include file='Admin/Attributes/entity_picker_field.tpl' id='appliesTo' inputsId='addAttributeEntityIds' titleKey='AppliesTo' formName=FormKeys::ATTRIBUTE_ENTITY}
 							</div>
 
 							<div class="attributeRequired form-group">
@@ -134,15 +132,9 @@
 								</select>
 							</div>
 							<div class="attributeSecondary d-none form-group">
-								<label for="attributeSecondaryEntityDescription">{translate key=CollectFor}</label>
-								<a href="#" class="secondaryPrompt link-primary"
-									id="attributeSecondaryEntityDescription">{translate key=All}</a>
-
+								{include file='Admin/Attributes/entity_picker_field.tpl' id='attributeSecondaryEntityDescription' inputsId='addAttributeSecondaryEntityIds' titleKey='CollectFor' formName=FormKeys::ATTRIBUTE_SECONDARY_ENTITY_IDS}
 							</div>
 						</div>
-
-						<div id="entityChoices"></div>
-
 					</div>
 					<div class="modal-footer">
 						{cancel_button}
@@ -152,6 +144,7 @@
 				</div>
 			</form>
 		</div>
+		{include file='Admin/Attributes/entity_picker.tpl' id='addEntityPicker'}
 	</div>
 
 	<div class="modal fade" id="editAttributeDialog" tabindex="-1" role="dialog" aria-labelledby="editLabel"
@@ -203,9 +196,7 @@
 							</div>
 
 							<div class="form-group attributeUnique">
-								<label for="editAttributeEntityId">{translate key=AppliesTo}</label>
-								<a href="#" id="editAppliesTo" class="link-primary">{translate key=All}</a>
-								<div class="appliesToId" id='editAttributeEntityId' style="display:none;"></div>
+								{include file='Admin/Attributes/entity_picker_field.tpl' id='editAppliesTo' inputsId='editAttributeEntityIds' titleKey='AppliesTo' formName=FormKeys::ATTRIBUTE_ENTITY}
 							</div>
 
 							<div class="form-group attributeRequired">
@@ -267,13 +258,9 @@
 							</div>
 
 							<div class="form-group attributeSecondary d-none">
-								<label for="editAttributeSecondaryEntityDescription">{translate key=CollectFor}</label>
-								<a href="#" class="secondaryPrompt link-primary"
-									id="editAttributeSecondaryEntityDescription">{translate key=All}</a>
-								{*<input type="hidden" class="secondaryEntityIds" {formname key=ATTRIBUTE_SECONDARY_ENTITY_IDS} id="editAttributeSecondaryEntityIds"/>*}
+								{include file='Admin/Attributes/entity_picker_field.tpl' id='editAttributeSecondaryEntityDescription' inputsId='editAttributeSecondaryEntityIds' titleKey='CollectFor' formName=FormKeys::ATTRIBUTE_SECONDARY_ENTITY_IDS}
 							</div>
 						</div>
-						<div id="editEntityChoices"></div>
 					</div>
 					<div class="modal-footer">
 						{cancel_button}
@@ -283,6 +270,7 @@
 				</div>
 			</form>
 		</div>
+		{include file='Admin/Attributes/entity_picker.tpl' id='editEntityPicker'}
 	</div>
 
 	<div class="modal fade" id="deleteDialog" tabindex="-1" role="dialog" aria-labelledby="deleteLabel"
@@ -323,6 +311,7 @@
 	<input type="hidden" id="activeId" value="" />
 	{include file="javascript-includes.tpl" DataTable=true}
 	{jsfile src="ajax-helpers.js"}
+	{jsfile src="admin/entity-picker.js"}
 	{jsfile src="admin/attributes.js"}
 
 	<script type="text/javascript">
@@ -344,7 +333,12 @@
 				},
 				resourcesUrl: 'manage_resources.php?{QueryStringKeys::DATA_REQUEST}=all',
 				usersUrl: 'manage_users.php?{QueryStringKeys::DATA_REQUEST}=all',
-				resourceTypesUrl: 'manage_resource_types.php?{QueryStringKeys::DATA_REQUEST}=all'
+				resourceTypesUrl: 'manage_resource_types.php?{QueryStringKeys::DATA_REQUEST}=all',
+				searchText: {
+					{CustomAttributeCategory::RESOURCE}: "{translate key=SearchResources|escape:'javascript'}",
+					{CustomAttributeCategory::RESOURCE_TYPE}: "{translate key=SearchResourceTypes|escape:'javascript'}",
+					{CustomAttributeCategory::USER}: "{translate key=SearchUsers|escape:'javascript'}"
+				}
 			};
 
 			var attributeManagement = new AttributeManagement(attributeOptions);

@@ -451,6 +451,8 @@ class es extends en_gb
         $strings['ResourceGroupHelp2'] = 'Para agregar recursos a un grupo o quitarlos, usa la opción de agregar recursos en el menú de editar del grupo.';
         $strings['ResourceGroupHelp3'] = 'Para colocar un grupo dentro de otro, usa la opción de mover en el menú de editar del grupo.';
         $strings['SearchResources'] = 'Buscar recursos';
+        $strings['SearchResourceTypes'] = 'Buscar tipos de recurso';
+        $strings['SearchUsers'] = 'Buscar usuarios';
         $strings['NotInAnyGroup'] = 'Sin grupo';
         $strings['Selected'] = 'Seleccionados';
         $strings['NotSelected'] = 'Sin seleccionar';
@@ -486,6 +488,9 @@ class es extends en_gb
         $strings['AddReservationColorRule'] = 'Agregar regla de color de reserva';
         $strings['LimitAttributeScope'] = 'Recopilar en casos específicos';
         $strings['CollectFor'] = 'Recopilar para';
+        $strings['EntityPickerLoading'] = 'Cargando…';
+        $strings['EntityPickerLoadError'] = 'No se pudo cargar la lista. Cierra esta ventana y vuelve a intentarlo.';
+        $strings['EntityPickerNoneMeansAll'] = 'Si no seleccionas nada, se aplica a todos.';
         $strings['AdminOnlyHelp'] = 'Solo los administradores pueden ver y editar este valor de atributo';
         $strings['PrivateHelp'] = 'Este valor de atributo solo es visible para el usuario que posee la reserva y los administradores';
         $strings['LimitAttributeScopeHelp'] = 'Recopilar este atributo solo para los usuarios, recursos o tipos de recurso seleccionados';

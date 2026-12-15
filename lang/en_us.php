@@ -483,6 +483,8 @@ class en_us extends Language
         $strings['ResourceGroupHelp2'] = 'To add resources to a group or remove them from it, use the add resources option in the group\'s edit menu.';
         $strings['ResourceGroupHelp3'] = 'To place a group inside another group, use the move option in the group\'s edit menu.';
         $strings['SearchResources'] = 'Search resources';
+        $strings['SearchResourceTypes'] = 'Search resource types';
+        $strings['SearchUsers'] = 'Search users';
         $strings['NotInAnyGroup'] = 'Not in any group';
         $strings['Selected'] = 'Selected';
         $strings['NotSelected'] = 'Not selected';
@@ -518,6 +520,9 @@ class en_us extends Language
         $strings['AddReservationColorRule'] = 'Add Reservation Color Rule';
         $strings['LimitAttributeScope'] = 'Collect In Specific Cases';
         $strings['CollectFor'] = 'Collect For';
+        $strings['EntityPickerLoading'] = 'Loading…';
+        $strings['EntityPickerLoadError'] = 'The list could not be loaded. Close this window and try again.';
+        $strings['EntityPickerNoneMeansAll'] = 'With nothing selected, it applies to all.';
         $strings['AdminOnlyHelp'] = 'Only administrators can see and edit this attribute value';
         $strings['PrivateHelp'] = 'This attribute value is only visible to the user who owns the reservation and administrators';
         $strings['LimitAttributeScopeHelp'] = 'Only collect this attribute for the selected users, resources or resource types';

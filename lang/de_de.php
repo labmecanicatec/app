@@ -482,6 +482,8 @@ class de_de extends en_gb
         $strings['ResourceGroupHelp2'] = 'Um Ressourcen zu einer Gruppe hinzuzufügen oder daraus zu entfernen, die Option zum Hinzufügen von Ressourcen im Bearbeiten-Menü der Gruppe verwenden.';
         $strings['ResourceGroupHelp3'] = 'Um eine Gruppe in eine andere Gruppe zu verschieben, die Option zum Verschieben im Bearbeiten-Menü der Gruppe verwenden.';
         $strings['SearchResources'] = 'Ressourcen suchen';
+        $strings['SearchResourceTypes'] = 'Ressourcentypen suchen';
+        $strings['SearchUsers'] = 'Benutzer suchen';
         $strings['NotInAnyGroup'] = 'In keiner Gruppe';
         $strings['Selected'] = 'Ausgewählt';
         $strings['NotSelected'] = 'Nicht ausgewählt';
@@ -517,6 +519,9 @@ class de_de extends en_gb
         $strings['AddReservationColorRule'] = 'Regel für Reservierungsfarbe hinzufügen';
         $strings['LimitAttributeScope'] = 'In speziellen Fällen sammeln';
         $strings['CollectFor'] = 'Sammeln für';
+        $strings['EntityPickerLoading'] = 'Wird geladen…';
+        $strings['EntityPickerLoadError'] = 'Die Liste konnte nicht geladen werden. Schließen Sie dieses Fenster und versuchen Sie es erneut.';
+        $strings['EntityPickerNoneMeansAll'] = 'Ohne Auswahl gilt es für alle.';
         $strings['AdminOnlyHelp'] = 'Nur Administratoren können diesen Attributwert einsehen und bearbeiten';
         $strings['PrivateHelp'] = 'Dieser Attributwert ist nur für den Besitzer der Reservierung und Administratoren sichtbar';
         $strings['LimitAttributeScopeHelp'] = 'Dieses Attribut nur für die ausgewählten Benutzer, Ressourcen oder Ressourcentypen erfassen';

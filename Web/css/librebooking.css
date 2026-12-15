@@ -548,14 +548,19 @@ span.searchclear-label {
   }
 }
 
-/* Dialogs that choose several items from a list with a search box, such as
-   "Add resources" of the resource groups page */
+/* Dialogs that choose several items from a list with a search box: "Add
+   resources" of the resource groups page and the entity picker of the custom
+   attributes page (admin/entity-picker.js) */
 .selection-body {
   height: min(28rem, 60vh);
 }
 
 .selection-list {
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+}
+
+.selection-list-single {
+  grid-template-columns: 1fr;
 }
 
 .selection-list label {
@@ -723,27 +728,45 @@ input.mid-number {
   color: var(--primary);
 }
 
-#entityChoices,
-#editEntityChoices {
-  display: none;
-  min-width: 150px;
-  border: solid 1px #e2e2e2;
-  padding: 10px;
-  max-height: 400px;
-  overflow-x: auto;
-  overflow-y: visible;
-  position: absolute;
-  z-index: 10000;
-  background-color: #f5f5f5;
-  -moz-box-shadow: 0px 0px 3px 0px #ccc;
-  -webkit-box-shadow: 0px 0px 3px 0px #ccc;
-  box-shadow: 0px 0px 3px 0px #ccc;
+/* The entity picker is a <dialog> with the classes of a Bootstrap modal: it
+   takes the --bs-modal-* variables from the modal it is opened from, and
+   these rules stand for .modal-dialog, .modal-lg, .modal-dialog-scrollable
+   and .modal-fullscreen-sm-down */
+.entity-picker {
+  width: min(800px, calc(100vw - 2 * var(--bs-modal-margin)));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--bs-modal-margin));
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--bs-modal-box-shadow);
 }
 
-#entityChoices li,
-#editEntityChoices li {
-  list-style: none;
-  font-size: 10pt;
+/* .modal-content shows it as flex, closed or not */
+.entity-picker:not([open]) {
+  display: none;
+}
+
+.entity-picker::backdrop {
+  background-color: rgb(0 0 0 / 50%);
+}
+
+.entity-picker .modal-body {
+  overflow-y: auto;
+}
+
+@media (width < 576px) {
+  .entity-picker {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .entity-picker .selection-body {
+    height: auto;
+  }
 }
 
 .flatpickr-calendar {

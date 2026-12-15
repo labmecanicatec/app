@@ -8,11 +8,6 @@ function AttributeManagement(opts) {
     attributeCategory: $('#attributeCategory'),
     addCategory: $('#addCategory'),
     attributeType: $('#attributeType'),
-    appliesTo: $('#appliesTo'),
-    editAppliesTo: $('#editAppliesTo'),
-    appliesToId: $('.appliesToId'),
-    entityChoices: $('#entityChoices'),
-    editEntityChoices: $('#editEntityChoices'),
 
     editName: $('#editName'),
     editUnlimited: $('#chkUnlimitedEdit'),
@@ -29,8 +24,6 @@ function AttributeManagement(opts) {
 
     limitScope: $('.limitScope'),
     attributeSecondary: $('.attributeSecondary'),
-    secondaryPrompt: $('.secondaryPrompt'),
-    secondaryAttributeCategory: $('.secondaryAttributeCategory '),
   };
 
   function RefreshAttributeList() {
@@ -49,10 +42,67 @@ function AttributeManagement(opts) {
     });
   }
 
-  var currentAttributeEntities = { entityIds: [], secondaryEntityIds: [] };
-  var selectedEntityChoices = $('#entityChoices, #editEntityChoices');
-  var activeAppliesTo;
-  var updateEntityCallback = function () {};
+  var pickers = {
+    add: new EntityPicker(document.getElementById('addEntityPicker')),
+    edit: new EntityPicker(document.getElementById('editEntityPicker')),
+  };
+
+  /**
+   * A field that chooses entities of the category its select names. The
+   * chosen entities belong to that category, so changing it clears them.
+   */
+  function entityField(picker, buttonId, inputsId, categorySelect) {
+    var field = new EntitySelectionField({
+      button: document.getElementById(buttonId),
+      inputs: document.getElementById(inputsId),
+      allText: options.allText,
+    });
+
+    field.button.addEventListener('click', function () {
+      var categoryId = categorySelect.val();
+      picker
+        .open({
+          title: field.button.dataset.entityPickerTitle,
+          searchText: options.searchText[categoryId],
+          // User names are long: one per line reads better than columns
+          singleColumn: categoryId == options.categories.user,
+          items: loadEntities(categoryId),
+          selected: field.selection,
+          returnFocusTo: field.button,
+        })
+        .then(function (selection) {
+          if (selection) {
+            field.set(selection);
+          }
+        });
+    });
+    categorySelect.on('change', function () {
+      field.clear();
+    });
+
+    return field;
+  }
+
+  var fields = {
+    add: {
+      appliesTo: entityField(pickers.add, 'appliesTo', 'addAttributeEntityIds', elements.attributeCategory),
+      secondary: entityField(
+        pickers.add,
+        'attributeSecondaryEntityDescription',
+        'addAttributeSecondaryEntityIds',
+        $('#attributeSecondaryCategory')
+      ),
+    },
+    edit: {
+      appliesTo: entityField(pickers.edit, 'editAppliesTo', 'editAttributeEntityIds', elements.attributeCategory),
+      secondary: entityField(
+        pickers.edit,
+        'editAttributeSecondaryEntityDescription',
+        'editAttributeSecondaryEntityIds',
+        $('#editAttributeSecondaryCategory')
+      ),
+    },
+  };
 
   AttributeManagement.prototype.init = function () {
     $('.save').click(function () {
@@ -79,18 +129,14 @@ function AttributeManagement(opts) {
 
     $('#addAttributeButton').click(function (e) {
       e.preventDefault();
-      selectedEntityChoices = elements.entityChoices;
-      currentAttributeEntities.entityIds = [];
-      currentAttributeEntities.secondaryEntityIds = [];
+      fields.add.appliesTo.clear();
+      fields.add.secondary.clear();
       $('span.error', elements.addDialog).remove();
       elements.addDialog.find(':text, :input[type="number"]').val('');
       elements.addCategory.val(elements.attributeCategory.val());
       elements.attributeType.trigger('change');
       elements.limitScope.prop('checked', false);
       showRelevantCategoryOptions();
-      elements.appliesTo.text(options.allText);
-      elements.secondaryPrompt.text(options.allText);
-      elements.appliesToId.val('');
       setDialogVisible(elements.addDialog, true);
     });
 
@@ -101,60 +147,11 @@ function AttributeManagement(opts) {
     elements.attributeList.on('click', '.edit', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      selectedEntityChoices = elements.editEntityChoices;
       var attributeId = $(this).closest('tr').attr('attributeId');
       var dataList = elements.attributeList.data('list');
       var selectedAttribute = dataList[attributeId];
 
-      currentAttributeEntities.entityIds = selectedAttribute.entityIds;
-      currentAttributeEntities.secondaryEntityIds = selectedAttribute.secondaryEntityIds;
-
       showEditDialog(selectedAttribute);
-    });
-
-    $('#appliesTo, #editAppliesTo').click(function (e) {
-      e.preventDefault();
-      activeAppliesTo = $(this);
-
-      showEntities($(this), elements.attributeCategory.val(), currentAttributeEntities.entityIds, 'ATTRIBUTE_ENTITY');
-
-      updateEntityCallback = function (selectedIds) {
-        currentAttributeEntities.entityIds = selectedIds;
-      };
-    });
-
-    elements.secondaryPrompt.click(function (e) {
-      e.preventDefault();
-      activeAppliesTo = $(this);
-
-      showEntities(
-        $(this),
-        $(this).closest('.textBoxOptions').find('.secondaryAttributeCategory').val(),
-        currentAttributeEntities.secondaryEntityIds,
-        'ATTRIBUTE_SECONDARY_ENTITY_IDS'
-      );
-
-      updateEntityCallback = function (selectedIds) {
-        currentAttributeEntities.secondaryEntityIds = selectedIds;
-      };
-    });
-
-    $(document).mouseup(function (e) {
-      var container = selectedEntityChoices;
-
-      if (!container.is(e.target) && container.has(e.target).length === 0) {
-        container.hide();
-      }
-    });
-
-    selectedEntityChoices.on('click', 'a.all', function (e) {
-      onEntityChoiceClick(e);
-    });
-
-    selectedEntityChoices.on('click', 'a.ok', function (e) {
-      e.preventDefault();
-      selectedEntityChoices.hide();
-      handleEntitiesSelected(activeAppliesTo);
     });
 
     elements.limitScope.change(function () {
@@ -164,44 +161,9 @@ function AttributeManagement(opts) {
       }
     });
 
-    elements.secondaryAttributeCategory.change(function (e) {
-      currentAttributeEntities.entityIds = [];
-      currentAttributeEntities.secondaryEntityIds = [];
-      elements.secondaryPrompt.text(opts.allText);
-    });
-
     ConfigureAsyncForm(elements.addForm, defaultSubmitCallback, addAttributeHandler);
     ConfigureAsyncForm(elements.form, defaultSubmitCallback, editAttributeHandler);
     ConfigureAsyncForm(elements.deleteForm, defaultSubmitCallback, deleteAttributeHandler);
-  };
-
-  function handleEntitiesSelected(element) {
-    element.empty();
-    var entities = selectedEntityChoices.find(':checked');
-
-    if (entities.length > 0) {
-      var text = _.map(entities, function (e) {
-        return $(e).attr('data-text');
-      }).join(', ');
-
-      element.text(text);
-
-      updateEntityCallback(
-        _.map(entities, function (e) {
-          return $(e).val();
-        })
-      );
-    } else {
-      element.text(opts.allText);
-    }
-  }
-
-  var onEntityChoiceClick = function (e) {
-    e.preventDefault();
-    selectedEntityChoices.hide();
-    elements.appliesToId.empty();
-    selectedEntityChoices.find('input:checkbox').removeAttr('checked');
-    elements.appliesTo.text(opts.allText);
   };
 
   var showRelevantAttributeOptions = function (selectedType, optionsDiv) {
@@ -254,59 +216,20 @@ function AttributeManagement(opts) {
     $('#editAttributeRegex').val(selectedAttribute.regex);
     $('#editAttributePossibleValues').val(selectedAttribute.possibleValues);
     $('#editAttributeSortOrder').val(selectedAttribute.sortOrder);
-    $('#editAttributeEntityId').val(selectedAttribute.entityId);
 
-    selectedEntityChoices.empty();
-    if (selectedAttribute.entityDescriptions.length == 0) {
-      elements.appliesTo.text(options.allText);
-      elements.appliesToId.val('');
-    } else {
-      if (elements.attributeCategory.val() == options.categories.reservation) {
-        $.each(selectedAttribute.secondaryEntityIds, function (i, id) {
-          if (selectedAttribute.secondaryEntityDescriptions[i] != undefined) {
-            var name = selectedAttribute.secondaryEntityDescriptions[i].replace(/"/g, '&quot;');
-            selectedEntityChoices.append(
-              $(
-                '<input type="checkbox" name="ATTRIBUTE_SECONDARY_ENTITY_IDS[]" value="' +
-                  id +
-                  '" checked="checked" data-text="' +
-                  name +
-                  '"/>'
-              )
-            );
-          }
-        });
-      } else {
-        $.each(selectedAttribute.entityIds, function (i, id) {
-          if (selectedAttribute.secondaryEntityDescriptions[i] != undefined) {
-            var name = selectedAttribute.entityDescriptions[i].replace(/"/g, '&quot;');
-            selectedEntityChoices.append(
-              $(
-                '<input type="checkbox" name="ATTRIBUTE_ENTITY[]" value="' +
-                  id +
-                  '" checked="checked" data-text="' +
-                  name +
-                  '"/>'
-              )
-            );
-          }
-        });
-      }
-      handleEntitiesSelected(elements.editAppliesTo);
-      elements.appliesToId.hide();
-    }
+    fields.edit.appliesTo.set(entitiesOf(selectedAttribute.entityIds, selectedAttribute.entityDescriptions));
 
     var limitScope = $('#editAttributeLimitScope');
     limitScope.prop('checked', false);
+    fields.edit.secondary.clear();
 
-    $('#editAttributeSecondaryEntityId').val('');
-    elements.secondaryPrompt.text(options.allText);
     if (selectedAttribute.secondaryEntityIds.length > 0) {
       limitScope.prop('checked', true);
       limitScope.trigger('change');
       $('#editAttributeSecondaryCategory').val(selectedAttribute.secondaryCategory);
-      $('#editAttributeSecondaryEntityId').val(selectedAttribute.secondaryEntityIds.join());
-      elements.secondaryPrompt.text(selectedAttribute.secondaryEntityDescriptions.join(', '));
+      fields.edit.secondary.set(
+        entitiesOf(selectedAttribute.secondaryEntityIds, selectedAttribute.secondaryEntityDescriptions)
+      );
     }
 
     $('#editAttributePrivate').prop('checked', selectedAttribute.isPrivate);
@@ -355,100 +278,59 @@ function AttributeManagement(opts) {
     }
   };
 
-  var showEntities = function (element, categoryId, selectedIds, formName) {
-    elements.appliesToId.find('input:checkbox').removeAttr('checked');
+  /**
+   * The chosen entities of an attribute, from the ids and the descriptions
+   * the attribute list holds.
+   */
+  function entitiesOf(ids, descriptions) {
+    return ids.map(function (id, i) {
+      return { id: String(id), name: HtmlDecode(descriptions[i] ?? String(id)) };
+    });
+  }
 
-    selectedEntityChoices.empty();
-    selectedEntityChoices.css({ left: element.position().left, top: element.position().top + element.height() });
-    selectedEntityChoices.show();
+  // Where each category's entities come from, and which fields hold
+  // their id and name
+  var entitySources = {};
+  entitySources[options.categories.resource] = { url: options.resourcesUrl, id: 'Id', name: 'Name' };
+  entitySources[options.categories.user] = { url: options.usersUrl, id: 'UserId', name: 'FullName' };
+  entitySources[options.categories.resource_type] = { url: options.resourceTypesUrl, id: 'Id', name: 'Name' };
 
-    $('<div class="ajax-indicator">&nbsp;</div>').appendTo(selectedEntityChoices).show();
+  var loadedEntities = {};
 
-    var data = [];
-
-    if (categoryId == options.categories.resource) {
-      data = getResources();
+  /**
+   * The entities of a category, loaded once per page.
+   * @returns {Promise<Array<{id: string, name: string}>>}
+   */
+  function loadEntities(categoryId) {
+    var source = entitySources[categoryId];
+    if (!source) {
+      return Promise.resolve([]);
     }
 
-    if (categoryId == options.categories.user) {
-      data = getUsers();
+    if (!loadedEntities[categoryId]) {
+      loadedEntities[categoryId] = fetch(source.url, {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error('Could not load ' + source.url + ': ' + response.status);
+          }
+          return response.json();
+        })
+        .then(function (data) {
+          return data.map(function (item) {
+            // Names are stored entity-encoded
+            return { id: String(item[source.id]), name: HtmlDecode(item[source.name]) };
+          });
+        })
+        .catch(function (error) {
+          // Try again the next time the picker opens
+          delete loadedEntities[categoryId];
+          throw error;
+        });
     }
 
-    if (categoryId == options.categories.resource_type) {
-      data = getResourceTypes();
-    }
-
-    var items = [
-      '<li><a href="#" class="all btn btn-sm btn-primary">' +
-        options.allText +
-        '</a> <a href="#" class="ok btn btn-sm btn-primary">OK</a></li>',
-    ];
-    $.each(data, function (index, item) {
-      var checked = '';
-      if (selectedIds.indexOf(item.Id) !== -1) {
-        checked = ' checked="checked" ';
-      }
-      items.push(
-        '<div class="form-check"><input type="checkbox" class="form-check-input" id="' +
-          item.Id +
-          '" name="' +
-          formName +
-          '[]" value="' +
-          item.Id +
-          '"' +
-          checked +
-          ' data-text="' +
-          item.Name.replace(/"/g, '&quot;') +
-          '"/><label class="form-check-label" for="' +
-          item.Id +
-          '">' +
-          item.Name +
-          '</label></div>'
-      );
-    });
-
-    selectedEntityChoices.empty();
-
-    $('<div/>', { class: '', html: items.join('') }).appendTo(selectedEntityChoices);
-  };
-
-  var getResources = function () {
-    var items = [];
-    $.ajax({
-      url: options.resourcesUrl,
-      async: false,
-    }).done(function (data) {
-      items = data;
-    });
-
-    return items;
-  };
-
-  var getUsers = function () {
-    var items = [];
-    $.ajax({
-      url: options.usersUrl,
-      async: false,
-    }).done(function (data) {
-      items = $.map(data, function (item, index) {
-        return { Id: item.UserId, Name: item.FullName };
-      });
-    });
-
-    return items;
-  };
-
-  var getResourceTypes = function () {
-    var items = [];
-    $.ajax({
-      url: options.resourceTypesUrl,
-      async: false,
-    }).done(function (data) {
-      items = $.map(data, function (item, index) {
-        return { Id: item.Id, Name: item.Name };
-      });
-    });
-
-    return items;
-  };
+    return loadedEntities[categoryId];
+  }
 }

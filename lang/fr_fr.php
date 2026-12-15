@@ -451,6 +451,8 @@ class fr_fr extends en_gb
         $strings['ResourceGroupHelp2'] = 'Pour ajouter des ressources à un groupe ou les en retirer, utiliser l\'option d\'ajout de ressources du menu de modification du groupe.';
         $strings['ResourceGroupHelp3'] = 'Pour placer un groupe dans un autre groupe, utiliser l\'option de déplacement du menu de modification du groupe.';
         $strings['SearchResources'] = 'Rechercher des ressources';
+        $strings['SearchResourceTypes'] = 'Rechercher des types de ressources';
+        $strings['SearchUsers'] = 'Rechercher des utilisateurs';
         $strings['NotInAnyGroup'] = 'Dans aucun groupe';
         $strings['Selected'] = 'Sélectionnées';
         $strings['NotSelected'] = 'Non sélectionnées';
@@ -486,6 +488,9 @@ class fr_fr extends en_gb
         $strings['AddReservationColorRule'] = 'Ajouter une règle de couleur pour les réservations';
         $strings['LimitAttributeScope'] = 'Afficher dans des cas spécifiques';
         $strings['CollectFor'] = 'Afficher pour';
+        $strings['EntityPickerLoading'] = 'Chargement…';
+        $strings['EntityPickerLoadError'] = 'Impossible de charger la liste. Fermez cette fenêtre et réessayez.';
+        $strings['EntityPickerNoneMeansAll'] = 'Sans sélection, cela s\'applique à tous.';
         $strings['AdminOnlyHelp'] = 'Seuls les administrateurs peuvent voir et modifier cette valeur d\'attribut';
         $strings['PrivateHelp'] = 'Cette valeur d\'attribut n\'est visible que pour l\'utilisateur qui possède la réservation et les administrateurs';
         $strings['LimitAttributeScopeHelp'] = 'Collecter cet attribut uniquement pour les utilisateurs, ressources ou types de ressources sélectionnés';
