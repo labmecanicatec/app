@@ -216,17 +216,8 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li class="nav-item dropdown" id="navReportsDropdown">
-                                <a href="#" class="nav-link link-primary dropdown-toggle" role="button"
-                                    data-bs-toggle="dropdown">{translate key="Check"}</a>
-                                <ul class="dropdown-menu">
-                                    <li id="CheckResources"><a class="dropdown-item"
-                                            href="{$Path}view_resources.php">{translate key=Resources}</a>
-                                    </li>
-                                    <li id="CheckSchedules"><a class="dropdown-item"
-                                            href="{$Path}view_schedules.php">{translate key=Schedules}</a>
-                                    </li>
-                                </ul>
+                            <li class="nav-item" id="navCheck">
+                                <a class="nav-link link-primary" href="{$Path}{Pages::CHECK}">{translate key="Check"}</a>
                             </li>
                             {if isset($CanViewAdmin) && $CanViewAdmin}
                                 <li class="nav-item dropdown" id="navApplicationManagementDropdown">

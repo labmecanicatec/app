@@ -218,17 +218,8 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li class="nav-item dropdown" id="navReportsDropdown">
-                                <a href="#" class="nav-link link-primary dropdown-toggle" role="button"
-                                    data-bs-toggle="dropdown">{{ translate('Check') }}</a>
-                                <ul class="dropdown-menu">
-                                    <li id="CheckResources"><a class="dropdown-item"
-                                            href="{{ Path }}view_resources.php">{{ translate('Resources') }}</a>
-                                    </li>
-                                    <li id="CheckSchedules"><a class="dropdown-item"
-                                            href="{{ Path }}view_schedules.php">{{ translate('Schedules') }}</a>
-                                    </li>
-                                </ul>
+                            <li class="nav-item" id="navCheck">
+                                <a class="nav-link link-primary" href="{{ Path }}{{ constant('Pages::CHECK') }}">{{ translate('Check') }}</a>
                             </li>
                             {% if CanViewAdmin is defined and CanViewAdmin %}
                                 <li class="nav-item dropdown" id="navApplicationManagementDropdown">

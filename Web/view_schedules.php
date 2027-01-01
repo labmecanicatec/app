@@ -1,8 +1,9 @@
 <?php
 
-define('ROOT_DIR', '../');
+// check.php shows the resources and the schedules together. The redirect is
+// temporary (302) while that page replaces this one
+define(constant_name: 'ROOT_DIR', value: '../');
 
-require_once(ROOT_DIR . 'Pages/ScheduleViewerViewSchedulesPage.php');
+require_once(ROOT_DIR . 'Pages/Pages.php');
 
-$page = new ScheduleViewerViewSchedulesPage();
-$page->PageLoad();
+header(header: 'Location: ' . Pages::CHECK, replace: true, response_code: 302);
