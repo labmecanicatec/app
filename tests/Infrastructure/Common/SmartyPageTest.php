@@ -18,6 +18,28 @@ class SmartyPageTest extends TestBase
         $this->assertSame('', $page->fetch('string:{validation_group}{/validation_group}'));
     }
 
+    public function testTranslateKeepsACommaInsideAListOfArguments(): void
+    {
+        $page = new SmartyPage();
+        $page->assign(tpl_var: 'name', value: 'Lab, north');
+
+        $this->assertSame(
+            Resources::GetInstance()->GetString(key: 'ResourcesOfX', args: ['Lab, north']),
+            $page->fetch('string:{translate key=ResourcesOfX args=[$name]}')
+        );
+        $this->assertStringContainsString('Lab, north', $page->fetch('string:{translate key=ResourcesOfX args=[$name]}'));
+    }
+
+    public function testTranslateSplitsAStringOfArgumentsAtTheCommas(): void
+    {
+        $page = new SmartyPage();
+
+        $this->assertSame(
+            Resources::GetInstance()->GetString(key: 'ShowingXToYOfZ', args: ['1', '2', '3']),
+            $page->fetch('string:{translate key=ShowingXToYOfZ args="1,2,3"}')
+        );
+    }
+
     public function testDataTableHelpersAcceptSmartyTemplateArgument(): void
     {
         $page = new SmartyPage();

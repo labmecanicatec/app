@@ -318,12 +318,22 @@ class SmartyPage extends Smarty
         return "<a href=\"$href\" class=\"link-primary\" title=\"$title\" $attributes><i class=\"bi bi-people-fill me-1\"></i>$string</a>";
     }
 
+    /**
+     * The translation of $params['key']. Its arguments, $params['args'], are
+     * either a list or a string separated by commas. A list keeps a comma
+     * inside an argument, such as one in a name.
+     */
     public function SmartyTranslate(array $params, Template $template): string
     {
         if (!isset($params['args'])) {
             return $this->Resources->GetString($params['key'], '');
         }
-        return $this->Resources->GetString($params['key'], explode(',', $params['args']));
+
+        $args = is_array($params['args'])
+            ? array_map(callback: strval(...), array: array_values($params['args']))
+            : explode(separator: ',', string: (string) $params['args']);
+
+        return $this->Resources->GetString(key: $params['key'], args: $args);
     }
 
     public function FormatDate(array $params, Template $template): string
