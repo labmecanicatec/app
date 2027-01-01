@@ -824,6 +824,37 @@ class en_us extends Language
         $strings['ScanToSchedule'] = 'Scan to schedule';
         $strings['MaintenanceNotice'] = 'Currently performing maintenance. We will be back soon.';
         $strings['MoreResourceActions'] = 'More Resource Actions';
+        // Check page
+        $strings['ResourcesAndSchedules'] = 'Resources and Schedules';
+        $strings['CheckSearchPlaceholder'] = 'Name, location, description…';
+        $strings['AllResourceGroups'] = 'All Resource Groups';
+        $strings['MoreFilters'] = 'More filters';
+        $strings['FewerFilters'] = 'Fewer filters';
+        $strings['AnyValue'] = 'Any';
+        $strings['ClearAllFilters'] = 'Clear all filters';
+        $strings['RemoveFilterX'] = 'Remove filter: %s';
+        $strings['NoResourcesMatch'] = 'No resources match the filters';
+        $strings['SortBy'] = 'Sort by';
+        $strings['ShowingXToYOfZ'] = 'Showing %s–%s of %s';
+        $strings['PageXOfY'] = 'Page %s of %s';
+        $strings['PreviousPage'] = 'Previous page';
+        $strings['NextPage'] = 'Next page';
+        $strings['ResourceCountX'] = '%s resources';
+        $strings['ResourcesOfX'] = 'Resources of %s';
+        $strings['ReservationRules'] = 'Reservation rules';
+        $strings['ScheduleRules'] = 'Schedule rules';
+        $strings['DefaultSchedule'] = 'Default schedule';
+        $strings['Conditions'] = 'Conditions';
+        $strings['MultipleDays'] = 'Multiple days';
+        $strings['NoValueSet'] = '(no value)';
+        $strings['TodaysOccupancy'] = 'Today\'s occupancy';
+        $strings['BlackoutTime'] = 'Blackout';
+        $strings['NothingBookedToday'] = 'Nothing booked today';
+        $strings['NextReservableSlot'] = 'Next reservable slot';
+        $strings['NextReservableSlotNote'] = 'Counts the notice, the buffers, the reservations and the blackouts of the resource, and the availability of the schedule.';
+        $strings['NoReservableSlotUntil'] = 'None until %s';
+        $strings['ResourceId'] = 'Resource ID';
+        $strings['BackToX'] = 'Back to %s';
         // End Strings
 
         // Install

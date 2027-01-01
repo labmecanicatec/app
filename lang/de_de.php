@@ -806,6 +806,37 @@ class de_de extends en_gb
         $strings['AvailableGroups'] = 'Verfügbare Gruppen';
         $strings['CheckingAvailabilityError'] = 'Ressourcenverfügbarkeit kann nicht abgefragt werden - zu viele Ressourcen';
 
+        // Check page
+        $strings['ResourcesAndSchedules'] = 'Ressourcen und Terminpläne';
+        $strings['CheckSearchPlaceholder'] = 'Name, Ort, Beschreibung…';
+        $strings['AllResourceGroups'] = 'Alle Ressourcengruppen';
+        $strings['MoreFilters'] = 'Weitere Filter';
+        $strings['FewerFilters'] = 'Weniger Filter';
+        $strings['AnyValue'] = 'Beliebig';
+        $strings['ClearAllFilters'] = 'Alle Filter löschen';
+        $strings['RemoveFilterX'] = 'Filter entfernen: %s';
+        $strings['NoResourcesMatch'] = 'Keine Ressource entspricht den Filtern';
+        $strings['SortBy'] = 'Sortieren nach';
+        $strings['ShowingXToYOfZ'] = '%s–%s von %s';
+        $strings['PageXOfY'] = 'Seite %s von %s';
+        $strings['PreviousPage'] = 'Vorherige Seite';
+        $strings['NextPage'] = 'Nächste Seite';
+        $strings['ResourceCountX'] = '%s Ressourcen';
+        $strings['ResourcesOfX'] = 'Ressourcen von %s';
+        $strings['ReservationRules'] = 'Reservierungsregeln';
+        $strings['ScheduleRules'] = 'Regeln des Terminplans';
+        $strings['DefaultSchedule'] = 'Standard-Terminplan';
+        $strings['Conditions'] = 'Bedingungen';
+        $strings['MultipleDays'] = 'Mehrere Tage';
+        $strings['NoValueSet'] = '(kein Wert)';
+        $strings['TodaysOccupancy'] = 'Belegung heute';
+        $strings['BlackoutTime'] = 'Sperrzeit';
+        $strings['NothingBookedToday'] = 'Heute keine Buchungen';
+        $strings['NextReservableSlot'] = 'Nächster buchbarer Zeitraum';
+        $strings['NextReservableSlotNote'] = 'Berücksichtigt die Vorlaufzeit, die Pufferzeiten, die Reservierungen und die Sperrzeiten der Ressource sowie die Verfügbarkeit des Zeitplans.';
+        $strings['NoReservableSlotUntil'] = 'Keiner bis %s';
+        $strings['ResourceId'] = 'Ressourcen-ID';
+        $strings['BackToX'] = 'Zurück zu %s';
         // End Strings
 
         // Install

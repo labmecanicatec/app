@@ -790,6 +790,37 @@ class es extends en_gb
         $strings['ScanToSchedule'] = 'Escanee para reservar';
         $strings['MaintenanceNotice'] = 'Actualmente estamos en mantenimiento. Volveremos pronto.';
         $strings['MoreResourceActions'] = 'Más acciones de recursos';
+        // Check page
+        $strings['ResourcesAndSchedules'] = 'Recursos y horarios';
+        $strings['CheckSearchPlaceholder'] = 'Nombre, ubicación, descripción…';
+        $strings['AllResourceGroups'] = 'Todos los grupos de recursos';
+        $strings['MoreFilters'] = 'Más filtros';
+        $strings['FewerFilters'] = 'Menos filtros';
+        $strings['AnyValue'] = 'Indiferente';
+        $strings['ClearAllFilters'] = 'Limpiar todos los filtros';
+        $strings['RemoveFilterX'] = 'Quitar filtro: %s';
+        $strings['NoResourcesMatch'] = 'Ningún recurso coincide con los filtros';
+        $strings['SortBy'] = 'Ordenar por';
+        $strings['ShowingXToYOfZ'] = 'Mostrando %s–%s de %s';
+        $strings['PageXOfY'] = 'Página %s de %s';
+        $strings['PreviousPage'] = 'Página anterior';
+        $strings['NextPage'] = 'Página siguiente';
+        $strings['ResourceCountX'] = '%s recursos';
+        $strings['ResourcesOfX'] = 'Recursos de %s';
+        $strings['ReservationRules'] = 'Reglas de reserva';
+        $strings['ScheduleRules'] = 'Reglas del horario';
+        $strings['DefaultSchedule'] = 'Horario predeterminado';
+        $strings['Conditions'] = 'Condiciones';
+        $strings['MultipleDays'] = 'Varios días';
+        $strings['NoValueSet'] = '(sin valor)';
+        $strings['TodaysOccupancy'] = 'Ocupación de hoy';
+        $strings['BlackoutTime'] = 'Horario no disponible';
+        $strings['NothingBookedToday'] = 'Sin reservas hoy';
+        $strings['NextReservableSlot'] = 'Próxima franja reservable';
+        $strings['NextReservableSlotNote'] = 'Tiene en cuenta la anticipación, los tiempos de margen, las reservas y los bloqueos del recurso, y la disponibilidad del horario.';
+        $strings['NoReservableSlotUntil'] = 'Ninguna hasta el %s';
+        $strings['ResourceId'] = 'ID del recurso';
+        $strings['BackToX'] = 'Volver a %s';
         // End Strings
 
         // Install

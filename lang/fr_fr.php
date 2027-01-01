@@ -790,6 +790,37 @@ class fr_fr extends en_gb
         $strings['ScanToSchedule'] = 'Scanner pour planifier';
         $strings['MaintenanceNotice'] = 'Maintenance en cours. Nous serons de retour sous peu.';
         $strings['MoreResourceActions'] = 'Plus d\'actions sur la ressource';
+        // Check page
+        $strings['ResourcesAndSchedules'] = 'Ressources et plannings';
+        $strings['CheckSearchPlaceholder'] = 'Nom, emplacement, description…';
+        $strings['AllResourceGroups'] = 'Tous les groupes de ressources';
+        $strings['MoreFilters'] = 'Plus de filtres';
+        $strings['FewerFilters'] = 'Moins de filtres';
+        $strings['AnyValue'] = 'Indifférent';
+        $strings['ClearAllFilters'] = 'Effacer tous les filtres';
+        $strings['RemoveFilterX'] = 'Retirer le filtre : %s';
+        $strings['NoResourcesMatch'] = 'Aucune ressource ne correspond aux filtres';
+        $strings['SortBy'] = 'Trier par';
+        $strings['ShowingXToYOfZ'] = 'Affichage de %s à %s sur %s';
+        $strings['PageXOfY'] = 'Page %s sur %s';
+        $strings['PreviousPage'] = 'Page précédente';
+        $strings['NextPage'] = 'Page suivante';
+        $strings['ResourceCountX'] = '%s ressources';
+        $strings['ResourcesOfX'] = 'Ressources de %s';
+        $strings['ReservationRules'] = 'Règles de réservation';
+        $strings['ScheduleRules'] = 'Règles du planning';
+        $strings['DefaultSchedule'] = 'Planning par défaut';
+        $strings['Conditions'] = 'Conditions';
+        $strings['MultipleDays'] = 'Plusieurs jours';
+        $strings['NoValueSet'] = '(aucune valeur)';
+        $strings['TodaysOccupancy'] = 'Occupation du jour';
+        $strings['BlackoutTime'] = 'Mise hors service';
+        $strings['NothingBookedToday'] = 'Aucune réservation aujourd\'hui';
+        $strings['NextReservableSlot'] = 'Prochain créneau réservable';
+        $strings['NextReservableSlotNote'] = 'Tient compte du préavis, des temps tampon, des réservations et des indisponibilités de la ressource, ainsi que de la disponibilité de la planification.';
+        $strings['NoReservableSlotUntil'] = 'Aucun jusqu\'au %s';
+        $strings['ResourceId'] = 'ID de la ressource';
+        $strings['BackToX'] = 'Retour à %s';
         // End Strings
 
         // Install

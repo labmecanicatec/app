@@ -12,6 +12,7 @@ class Pages
     public const CALENDAR_EXPORT = 'ical.php';
     public const CALENDAR_SUBSCRIBE = 'ical-subscribe.php';
     public const CALENDAR_SUBSCRIBE_ATOM = 'atom-subscribe.php';
+    public const CHECK = 'check.php';
     public const CHECKOUT = 'checkout.php';
     public const CREDITS = 'credits.php';
     public const DASHBOARD = 'dashboard.php';

@@ -1,0 +1,652 @@
+{#
+    The read-only view of the schedules and the resources of the user.
+    Without JavaScript every panel is shown one after the other; check.js
+    shows one view at a time, chosen by the address fragment:
+    #schedule-{id}, #schedule-{id}-type-{typeId} or #resource-{id}.
+    The check-* classes only mark elements for check.js and the tests: the
+    page is styled with Bootstrap alone. check-content.tpl renders the same
+    page: change both.
+#}
+{% import _self as check %}
+
+{% macro status(resource, StatusReasons, textHidden = false) %}
+    {# The page shows no hidden resource. The icons are the ones of the resource pages #}
+    <span class="d-inline-flex align-items-center gap-1">
+        <i class="bi {{ resource.IsAvailable() ? 'bi-check-circle-fill text-success' : 'bi-exclamation-circle-fill text-warning' }}" aria-hidden="true"></i>
+        <span class="{{ textHidden ? 'visually-hidden' : 'small' }}">{{ translate(resource.IsAvailable() ? 'Available' : 'Unavailable') }}
+            {%- if StatusReasons[resource.GetStatusReasonId()] is defined %}
+                · {{ StatusReasons[resource.GetStatusReasonId()].Description()|escape_once }}
+            {%- endif -%}
+        </span>
+    </span>
+{% endmacro %}
+
+{% macro dayList(rows, DayNames) %}
+    {# The days the schedule shows, by name, with their reservable periods #}
+    {% import _self as check %}
+    <dl class="check-days row small mb-0">
+        {% for row in rows %}
+            <dt class="col-sm-4 {{ row.today ? 'fw-bold' : 'text-body-secondary fw-normal' }}">{{ DayNames[row.day] }}</dt>
+            <dd class="col-sm-8">{{ check.segments(row.segments) }}</dd>
+        {% endfor %}
+    </dl>
+{% endmacro %}
+
+{% macro peakTimes(layout, DayNames, Months) %}
+    {% if layout.HasPeakTimesDefined() %}
+        {% set peak = layout.GetPeakTimes() %}
+        {{ peak.IsAllDay() ? translate('AllDay') : translate('Between') ~ ' ' ~ formatdate(date: peak.GetBeginTime(), key: 'period_time') ~ ' – ' ~ formatdate(date: peak.GetEndTime(), key: 'period_time') }}
+        <br>{{ peak.IsEveryDay() ? translate('Everyday') : peak.GetWeekdays()|map(day => DayNames[day])|join(', ') }}
+        <br>{{ peak.IsAllYear() ? translate('AllYear') : Months[peak.GetBeginMonth() - 1] ~ ' ' ~ peak.GetBeginDay() ~ ' – ' ~ Months[peak.GetEndMonth() - 1] ~ ' ' ~ peak.GetEndDay() }}
+    {% else %}
+        {{ translate('None') }}
+    {% endif %}
+{% endmacro %}
+
+{% macro segments(segments) %}
+    {% set shown = [] %}
+    {% for segment in segments|filter(segment => segment.reservable) %}
+        {% set shown = shown|merge([segment.start ~ ' – ' ~ segment.end ~ (segment.label ? ' ' ~ segment.label : '')]) %}
+    {% endfor %}
+    {{ shown is empty ? translate('None') : shown|join(', ')|escape_once }}
+{% endmacro %}
+
+{% macro nextSlot(occupancy, resource, DayNames, Path = '') %}
+    {# The date and the times of the next slot the resource can be booked in, a link to its schedule on that date showing only the resource #}
+    {%- set next = occupancy.next ?? null -%}
+    {%- if not resource.IsAvailable() -%}
+        {{ translate('Unavailable') }}
+    {%- elseif next -%}
+        <a class="check-next-link link-primary" href="{{ Path }}{{ constant('Pages::SCHEDULE') }}?{{ constant('QueryStringKeys::SCHEDULE_ID') }}={{ resource.GetScheduleId() }}&amp;{{ constant('QueryStringKeys::RESOURCE_ID') }}={{ resource.GetResourceId() }}&amp;{{ constant('QueryStringKeys::START_DATE') }}={{ next.date.Format('Y-m-d') }}" title="{{ translate('ViewSchedule') }}">
+            {{- '' -}}<i class="bi bi-calendar-week me-1" aria-hidden="true"></i><span class="check-next-date">{{ next.today ? translate('Today') : ((next.tomorrow ?? false) ? translate('Tomorrow') : DayNames[next.date.Weekday()] ~ ' ' ~ formatdate(date: next.date, timezone: next.date.Timezone(), key: 'general_date')) }}</span>
+            · {{ next.start }} – {{ next.end }}{% if next.label %} · {{ next.label|escape_once }}{% endif %}<span class="visually-hidden"> · {{ translate('ViewSchedule') }}</span></a>
+    {%- elseif occupancy.nextUntil ?? null -%}
+        {{ translate('NoReservableSlotUntil', [formatdate(date: occupancy.nextUntil, timezone: occupancy.nextUntil.Timezone(), key: 'general_date')]) }}
+    {%- else -%}
+        {{ translate('None') }}
+    {%- endif -%}
+{% endmacro %}
+
+{% macro busy(busy) %}
+    {% set labels = {reserved: translate('Reserved'), pending: translate('Pending'), blackout: translate('BlackoutTime')} %}
+    {% if busy is empty %}
+        <p class="small mb-0">{{ translate('NothingBookedToday') }}</p>
+    {% else %}
+        <ul class="list-unstyled small mb-0">
+            {% for interval in busy %}
+                <li>{{ interval.start }} – {{ interval.end }} · {{ labels[interval.kind] }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endmacro %}
+
+{% macro images(resource) %}
+    {# The default image first, then the others. Every image fits whole in a frame of the same size, so that a tall image is not taller than the others and the carousel keeps its height; an image of a panel not shown loads when the panel is #}
+    {% set images = ([resource.GetImage()]|merge(resource.GetImages()))|filter(image => image is not null and image is not same as('')) %}
+    {% set carouselId = 'check-images-' ~ resource.GetId() %}
+    {% if images|length == 1 %}
+        <div class="check-image ratio ratio-4x3 rounded overflow-hidden bg-body-tertiary">
+            <img class="object-fit-contain" src="{{ resource_image(images|first) }}" alt="" loading="lazy">
+        </div>
+    {% elseif images|length > 1 %}
+        <div id="{{ carouselId }}" class="carousel slide">
+            <div class="carousel-indicators">
+                {% for image in images %}
+                    <button type="button" data-bs-target="#{{ carouselId }}" data-bs-slide-to="{{ loop.index0 }}"
+                        {% if loop.first %}class="active" aria-current="true"{% endif %}
+                        aria-label="{{ translate('Image') }} {{ loop.index }}"></button>
+                {% endfor %}
+            </div>
+            <div class="carousel-inner rounded bg-body-tertiary">
+                {% for image in images %}
+                    <div class="carousel-item{{ loop.first ? ' active' : '' }}">
+                        <div class="check-image ratio ratio-4x3">
+                            <img class="object-fit-contain" src="{{ resource_image(image) }}" alt="" loading="lazy">
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#{{ carouselId }}" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">{{ translate('Back') }}</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#{{ carouselId }}" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">{{ translate('Next') }}</span>
+            </button>
+        </div>
+    {% endif %}
+{% endmacro %}
+
+{% macro color(resource) %}
+    {# The colour is free text set by an administrator: only a hex colour reaches the style attribute #}
+    {% if resource.GetColor() matches '/^#(?:[0-9a-f]{3}){1,2}$/i' %}
+        <span class="d-inline-block p-2 rounded border flex-shrink-0" style="background-color: {{ resource.GetColor() }}" aria-hidden="true"></span>
+    {% endif %}
+{% endmacro %}
+
+{% macro periods(layout, day, reservable) %}
+    {% set shown = [] %}
+    {% for period in layout.GetSlots(day) %}
+        {% if period.IsReservable() == reservable %}
+            {% set shown = shown|merge([period.Start.Format('H:i') ~ ' – ' ~ period.End.Format('H:i') ~ (period.IsLabelled() ? ' ' ~ period.Label : '')]) %}
+        {% endif %}
+    {% endfor %}
+    {{ shown is empty ? translate('None') : shown|join(', ')|escape_once }}
+{% endmacro %}
+
+{# check.js fills in the %s placeholders: each one is translated into itself #}
+<div id="page-check" class="admin-page"
+    data-text-showing="{{ translate('ShowingXToYOfZ', ['%s', '%s', '%s']) }}"
+    data-text-page="{{ translate('PageXOfY', ['%s', '%s']) }}"
+    data-text-count="{{ translate('ResourceCountX', ['%s']) }}"
+    data-text-remove-filter="{{ translate('RemoveFilterX', ['%s']) }}"
+    data-text-more-filters="{{ translate('MoreFilters') }}"
+    data-text-fewer-filters="{{ translate('FewerFilters') }}"
+    data-text-all-resources="{{ translate('AllResources') }}">
+
+    <div class="clearfix border-bottom mb-3">
+        <h1 class="float-start">{{ translate('ResourcesAndSchedules') }}</h1>
+    </div>
+
+    <div class="accordion mb-3">
+        <div class="accordion-item shadow">
+            <h2 class="accordion-header">
+                <button class="accordion-button link-primary fw-bold" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#check-filters-content" aria-expanded="true" aria-controls="check-filters-content">
+                    <i class="bi bi-funnel-fill me-1" aria-hidden="true"></i>{{ translate('Filter') }}
+                </button>
+            </h2>
+            <div id="check-filters-content" class="accordion-collapse collapse show">
+                <form id="check-filters" class="accordion-body" role="search" action="#">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-12 col-lg-4">
+                            <label for="check-search" class="form-label fw-bold mb-1">{{ translate('Search') }}</label>
+                            <input type="search" id="check-search" class="form-control form-control-sm" data-filter="search"
+                                placeholder="{{ translate('CheckSearchPlaceholder') }}">
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg">
+                            <label for="check-schedule" class="form-label fw-bold mb-1">{{ translate('Schedule') }}</label>
+                            <select id="check-schedule" class="form-select form-select-sm" data-filter="schedule">
+                                <option value="">{{ translate('AllSchedules') }}</option>
+                                {% for schedule in Schedules %}
+                                    <option value="{{ schedule.GetId() }}">{{ schedule.GetName()|escape_once }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg">
+                            <label for="check-type" class="form-label fw-bold mb-1">{{ translate('ResourceType') }}</label>
+                            <select id="check-type" class="form-select form-select-sm" data-filter="type">
+                                <option value="">{{ translate('AllResourceTypes') }}</option>
+                                {% for type in ResourceTypes %}
+                                    <option value="{{ type.Id() }}">{{ type.Name()|escape_once }}</option>
+                                {% endfor %}
+                                <option value="0">{{ translate('NoResourceTypeLabel') }}</option>
+                            </select>
+                        </div>
+                        {% if ResourceGroups is not empty %}
+                            <div class="col-12 col-sm-6 col-lg">
+                                <label for="check-group" class="form-label fw-bold mb-1">{{ translate('ResourceGroups') }}</label>
+                                <select id="check-group" class="form-select form-select-sm" data-filter="group">
+                                    <option value="">{{ translate('AllResourceGroups') }}</option>
+                                    {% for group in ResourceGroups %}
+                                        <option value="{{ group.id }}">{{ group.name|escape_once }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        {% endif %}
+                        <div class="col-12 col-sm-auto">
+                            <button type="button" id="check-more-toggle" class="btn btn-outline-secondary btn-sm w-100"
+                                aria-expanded="true" aria-controls="check-more-filters">{{ translate('FewerFilters') }}</button>
+                        </div>
+                    </div>
+
+                    <div id="check-more-filters" class="row g-2 mt-2 pt-2 border-top">
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <label for="check-capacity" class="form-label fw-bold mb-1">{{ translate('MinimumCapacity') }}</label>
+                            <input type="number" min="0" id="check-capacity" class="form-control form-control-sm" data-filter="capacity"
+                                placeholder="{{ translate('AnyValue') }}">
+                        </div>
+                        <div class="col-12 col-sm-6 col-lg-3">
+                            <label for="check-approval" class="form-label fw-bold mb-1">{{ translate('RequiresApproval') }}</label>
+                            <select id="check-approval" class="form-select form-select-sm" data-filter="approval">
+                                <option value="">{{ translate('AnyValue') }}</option>
+                                <option value="1">{{ translate('Yes') }}</option>
+                                <option value="0">{{ translate('No') }}</option>
+                            </select>
+                        </div>
+                        {% for attribute in AttributeFilters %}
+                            {% set attributeId = 'check-attribute-' ~ attribute.Id() %}
+                            <div class="col-12 col-sm-6 col-lg-3">
+                                <label for="{{ attributeId }}" class="form-label fw-bold mb-1">{{ attribute.Label()|escape_once }}</label>
+                                {% if attribute.Type() == constant('CustomAttributeTypes::SELECT_LIST') %}
+                                    <select id="{{ attributeId }}" class="form-select form-select-sm" data-filter="attribute"
+                                        data-attribute-id="{{ attribute.Id() }}" data-match="exact">
+                                        <option value="">{{ translate('AnyValue') }}</option>
+                                        {% for possibleValue in attribute.PossibleValueList() %}
+                                            <option value="{{ possibleValue|escape_once }}">{{ possibleValue|escape_once }}</option>
+                                        {% endfor %}
+                                    </select>
+                                {% elseif attribute.Type() == constant('CustomAttributeTypes::CHECKBOX') %}
+                                    <select id="{{ attributeId }}" class="form-select form-select-sm" data-filter="attribute"
+                                        data-attribute-id="{{ attribute.Id() }}" data-match="exact">
+                                        <option value="">{{ translate('AnyValue') }}</option>
+                                        <option value="1">{{ translate('Yes') }}</option>
+                                    </select>
+                                {% else %}
+                                    <input type="text" id="{{ attributeId }}" class="form-control form-control-sm" data-filter="attribute"
+                                        data-attribute-id="{{ attribute.Id() }}" data-match="contains"
+                                        placeholder="{{ translate('AnyValue') }}">
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    {# hidden goes on a wrapper: d-flex is !important, so it would show the element anyway #}
+                    <div id="check-chips" class="mt-3" hidden>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <ul class="check-chip-list list-unstyled d-flex flex-wrap gap-2 mb-0"></ul>
+                            <button type="button" class="btn btn-link btn-sm link-primary p-0" data-action="clear-filters">{{ translate('ClearAllFilters') }}</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 align-items-start">
+        <div class="col-12 col-lg-3">
+            <nav class="check-tree card shadow" aria-label="{{ translate('Schedules') }}">
+                <div class="list-group list-group-flush rounded">
+                    <a class="check-tree-item list-group-item list-group-item-action d-flex justify-content-between align-items-center fw-semibold" href="#">
+                        <span>{{ translate('AllResources') }}</span>
+                        <span class="badge text-bg-light rounded-pill">{{ Resources|length }}</span>
+                    </a>
+                    {% for node in Tree %}
+                        {% set scheduleId = node.schedule.GetId() %}
+                        <div class="d-flex align-items-stretch border-top">
+                            {% if node.resources is empty %}
+                                <span class="btn btn-link px-2 invisible" aria-hidden="true"><i class="bi bi-chevron-down"></i></span>
+                            {% else %}
+                                <button type="button" class="check-tree-toggle btn btn-link text-body-secondary px-2" aria-expanded="true"
+                                    aria-controls="check-tree-resources-{{ scheduleId }}"
+                                    aria-label="{{ translate('ResourcesOfX', [node.schedule.GetName()|escape_once]) }}">
+                                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                                </button>
+                            {% endif %}
+                            <a class="check-tree-item list-group-item list-group-item-action border-0 ps-1 d-flex justify-content-between align-items-center"
+                                href="#schedule-{{ scheduleId }}">
+                                <span>{{ node.schedule.GetName()|escape_once }}</span>
+                                <span class="badge text-bg-light rounded-pill">{{ node.resources|length }}</span>
+                            </a>
+                        </div>
+                        <div class="list-group list-group-flush" id="check-tree-resources-{{ scheduleId }}">
+                            {% for resource in node.resources %}
+                                <a class="check-tree-item list-group-item list-group-item-action border-0 ps-5 small d-flex align-items-center gap-2"
+                                    href="#resource-{{ resource.GetId() }}">
+                                    {{ check.status(resource, StatusReasons, true) }}
+                                    <span class="text-truncate">{{ resource.GetName()|escape_once }}</span>
+                                </a>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                </div>
+                {% if Tree is empty %}
+                    <p class="text-body-secondary m-3">{{ translate('NoResourcesToView') }}</p>
+                {% endif %}
+            </nav>
+        </div>
+
+        <div class="col-12 col-lg-9 d-flex flex-column gap-3">
+            {% for schedule in Schedules %}
+                {% set scheduleId = schedule.GetId() %}
+                {% set layout = Layouts[scheduleId] %}
+                {% set weekdayStart = schedule.GetWeekdayStart() %}
+                <section class="check-panel card card-body shadow" id="schedule-{{ scheduleId }}"
+                    data-schedule-id="{{ scheduleId }}" aria-labelledby="schedule-{{ scheduleId }}-name">
+                    <span class="small text-uppercase fw-semibold text-body-secondary">{{ translate('Schedule') }}</span>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <h2 class="h4 mb-0" id="schedule-{{ scheduleId }}-name">{{ schedule.GetName()|escape_once }}</h2>
+                        {% if schedule.GetIsDefault() %}
+                            <span class="badge bg-primary">{{ translate('DefaultSchedule') }}</span>
+                        {% endif %}
+                    </div>
+                    <p>{{ translate('LayoutDescription', [
+                        weekdayStart == constant('Schedule::Today') ? translate('Today') : DayNames[weekdayStart],
+                        schedule.GetDaysVisible(),
+                    ]) }}</p>
+
+                    <div class="row g-4">
+                        <div class="col-12 col-xl-6">
+                            <h3 class="h6 fw-bold">{{ translate('ScheduleRules') }}</h3>
+                            <dl class="row small mb-0">
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('Availability') }}</dt>
+                                <dd class="col-sm-8">
+                                    {% if schedule.HasAvailability() %}
+                                        {{ formatdate(date: schedule.GetAvailabilityBegin(), timezone: Timezone ?? null, key: 'schedule_daily') }}
+                                        – {{ formatdate(date: schedule.GetAvailabilityEnd(), timezone: Timezone ?? null, key: 'schedule_daily') }}
+                                    {% else %}
+                                        {{ translate('AvailableAllYear') }}
+                                    {% endif %}
+                                </dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('Reservations') }}</dt>
+                                <dd class="col-sm-8">
+                                    {% if schedule.EnforceConcurrentReservationMaximum() %}
+                                        {{ translate('ScheduleConcurrentMaximum', [schedule.GetTotalConcurrentReservations()]) }}
+                                    {% else %}
+                                        {{ translate('ScheduleConcurrentMaximumNone') }}
+                                    {% endif %}
+                                    <br>
+                                    {% if schedule.EnforceMaxResourcesPerReservation() %}
+                                        {{ translate('ScheduleResourcesPerReservationMaximum', [schedule.GetMaxResourcesPerReservation()]) }}
+                                    {% else %}
+                                        {{ translate('ScheduleResourcesPerReservationNone') }}
+                                    {% endif %}
+                                </dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('DefaultStyle') }}</dt>
+                                <dd class="col-sm-8">{{ StyleNames[schedule.GetDefaultStyle().value] ?? '' }}</dd>
+                                {% if CreditsEnabled ?? false %}
+                                    <dt class="col-sm-4 text-body-secondary">{{ translate('PeakTimes') }}</dt>
+                                    <dd class="col-sm-8 check-peak-times">{{ check.peakTimes(layout, DayNames, Months ?? []) }}</dd>
+                                {% endif %}
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('ScheduleAdministrator') }}</dt>
+                                <dd class="col-sm-8">{{ AdminGroups[schedule.GetAdminGroupId()] is defined ? AdminGroups[schedule.GetAdminGroupId()].Name|escape_once : translate('None') }}</dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('Resources') }}</dt>
+                                <dd class="col-sm-8 check-schedule-resources">
+                                    {% for resource in Tree[scheduleId].resources ?? [] %}
+                                        <a class="link-primary" href="#resource-{{ resource.GetResourceId() }}">{{ resource.GetName()|escape_once }}</a>{{ loop.last ? '' : ', ' }}
+                                    {% else %}
+                                        {{ translate('None') }}
+                                    {% endfor %}
+                                </dd>
+                                {% if schedule.GetIsCalendarSubscriptionAllowed() %}
+                                    <dt class="col-sm-4 text-body-secondary">{{ translate('PublicId') }}</dt>
+                                    <dd class="col-sm-8">{{ schedule.GetPublicId()|escape_once }}</dd>
+                                {% endif %}
+                            </dl>
+                        </div>
+                        <div class="col-12 col-xl-6">
+                            <h3 class="h6 fw-bold">{{ translate('ScheduleLayout', [schedule.GetTimezone()|e]) }}</h3>
+                            {% if layout.UsesCustomLayout() %}
+                                <p>{{ translate('ThisScheduleUsesACustomLayout') }}</p>
+                                {{ check.dayList(Timelines[scheduleId], DayNames) }}
+                            {% elseif layout.UsesDailyLayouts() %}
+                                <p>{{ translate('LayoutVariesByDay') }}</p>
+                                {{ check.dayList(Timelines[scheduleId], DayNames) }}
+                            {% else %}
+                                <dl class="row small mb-0">
+                                    <dt class="col-sm-4 text-body-secondary">{{ translate('ReservableTimeSlots') }}</dt>
+                                    <dd class="col-sm-8">{{ check.periods(layout, null, true) }}</dd>
+                                    <dt class="col-sm-4 text-body-secondary">{{ translate('BlockedTimeSlots') }}</dt>
+                                    <dd class="col-sm-8">{{ check.periods(layout, null, false) }}</dd>
+                                </dl>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <a class="btn btn-outline-primary btn-sm"
+                            href="{{ Path ?? '' }}{{ constant('Pages::SCHEDULE') }}?{{ constant('QueryStringKeys::SCHEDULE_ID') }}={{ scheduleId }}">{{ translate('ViewSchedule') }}</a>
+                    </div>
+                </section>
+            {% endfor %}
+
+            <section id="check-results" class="card card-body shadow" aria-labelledby="check-results-title">
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+                    <div>
+                        <h2 class="h5 mb-0" id="check-results-title">{{ translate('AllResources') }}</h2>
+                        <p id="check-results-count" class="text-body-secondary small mb-0" role="status">{{ translate('ResourceCountX', [Resources|length]) }}</p>
+                    </div>
+                    <div>
+                        <label for="check-sort" class="form-label fw-bold mb-1">{{ translate('SortBy') }}</label>
+                        <select id="check-sort" class="form-select form-select-sm">
+                            <option value="name">{{ translate('Name') }}</option>
+                            <option value="capacity">{{ translate('Capacity') }}</option>
+                            <option value="location">{{ translate('Location') }}</option>
+                            <option value="type">{{ translate('ResourceType') }}</option>
+                            <option value="next">{{ translate('NextReservableSlot') }}</option>
+                        </select>
+                    </div>
+                </div>
+
+                {% if Resources is not empty %}
+                    <div class="table-responsive">
+                        <table class="check-table table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ translate('Resource') }}</th>
+                                    <th scope="col">{{ translate('ResourceType') }}</th>
+                                    <th scope="col" class="check-col-schedule">{{ translate('Schedule') }}</th>
+                                    <th scope="col">{{ translate('Location') }}</th>
+                                    <th scope="col">{{ translate('Capacity') }}</th>
+                                    <th scope="col">{{ translate('Conditions') }}</th>
+                                    <th scope="col">{{ translate('NextReservableSlot') }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for resource in Resources %}
+                                    {% set resourceId = resource.GetId() %}
+                                    {% set typeName = ResourceTypes[resource.GetResourceTypeId()] is defined ? ResourceTypes[resource.GetResourceTypeId()].Name() : '' %}
+                                    <tr data-resource-id="{{ resourceId }}"
+                                        data-schedule-id="{{ resource.GetScheduleId() }}"
+                                        data-type-id="{{ resource.HasResourceType() ? resource.GetResourceTypeId() : 0 }}"
+                                        data-groups="{{ resource.GetResourceGroupIds()|join(' ') }}"
+                                        data-capacity="{{ resource.HasMaxParticipants() ? resource.GetMaxParticipants() : '' }}"
+                                        data-approval="{{ resource.GetRequiresApproval() ? 1 : 0 }}"
+                                        data-name="{{ resource.GetName()|escape_once }}"
+                                        data-location="{{ resource.GetLocation()|escape_once }}"
+                                        data-type-name="{{ typeName|escape_once }}"
+                                        data-next="{{ Occupancy[resourceId].next.utc ?? '' }}"
+                                        data-search="{{ SearchTexts[resourceId] ?? '' }}"
+                                        {% for item in ResourceAttributes[resourceId] ?? [] %}
+                                            data-attribute-{{ item.attribute.Id() }}="{{ item.value|escape_once }}"
+                                        {% endfor %}>
+                                        <td>
+                                            <a class="link-primary d-inline-flex align-items-center gap-2 py-2 fw-semibold text-decoration-none" href="#resource-{{ resourceId }}">
+                                                {{ check.status(resource, StatusReasons, true) }}
+                                                {% if resource.HasColor() %}
+                                                    {{ check.color(resource) }}
+                                                {% endif %}
+                                                <span>{{ resource.GetName()|escape_once }}</span>
+                                            </a>
+                                        </td>
+                                        <td>{{ typeName ? typeName|escape_once : translate('NoResourceTypeLabel') }}</td>
+                                        <td class="check-col-schedule">{{ Schedules[resource.GetScheduleId()] is defined ? Schedules[resource.GetScheduleId()].GetName()|escape_once : '' }}</td>
+                                        <td>{{ resource.GetLocation()|escape_once }}</td>
+                                        <td>{{ resource.HasMaxParticipants() ? resource.GetMaxParticipants() : '' }}</td>
+                                        <td>
+                                            {% if resource.GetRequiresApproval() %}
+                                                <span class="badge text-bg-warning">{{ translate('RequiresApproval') }}</span>
+                                            {% endif %}
+                                            {% if resource.GetAllowMultiday() %}
+                                                <span class="badge text-bg-light">{{ translate('MultipleDays') }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="align-middle">
+                                            {% if Occupancy[resourceId] is defined %}
+                                                <div class="check-next small">{{ check.nextSlot(Occupancy[resourceId], resource, DayNames, Path ?? '') }}</div>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="check-pagination" class="mt-3 small" hidden>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <span id="check-range"></span>
+                            <ul class="pagination pagination-sm align-items-center mb-0">
+                                <li class="page-item">
+                                    <button type="button" class="page-link" data-action="previous-page"
+                                        aria-label="{{ translate('PreviousPage') }}"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+                                </li>
+                                <li class="page-item disabled"><span class="page-link" id="check-page"></span></li>
+                                <li class="page-item">
+                                    <button type="button" class="page-link" data-action="next-page"
+                                        aria-label="{{ translate('NextPage') }}"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                {% endif %}
+
+                <div id="check-empty" class="py-4" hidden>
+                    <div class="d-flex flex-column align-items-start gap-2">
+                        <strong>{{ translate('NoResourcesMatch') }}</strong>
+                        <button type="button" class="btn btn-outline-primary btn-sm" data-action="clear-filters">{{ translate('ClearAllFilters') }}</button>
+                    </div>
+                </div>
+            </section>
+
+            {% for resource in Resources %}
+                {% set resourceId = resource.GetId() %}
+                {% set scheduleId = resource.GetScheduleId() %}
+                {% set schedule = Schedules[scheduleId] ?? null %}
+                {% set typeId = resource.HasResourceType() ? resource.GetResourceTypeId() : 0 %}
+                <article class="check-panel card card-body shadow" id="resource-{{ resourceId }}"
+                    data-resource-id="{{ resourceId }}" aria-labelledby="resource-{{ resourceId }}-name">
+                    <div class="row g-3">
+                        {% if resource.HasImage() %}
+                            <div class="col-12 col-md-4">
+                                {{ check.images(resource) }}
+                            </div>
+                        {% endif %}
+                        <div class="col">
+                            {% if schedule %}
+                                <nav aria-label="{{ translate('Schedule') }}">
+                                    <ol class="breadcrumb small mb-1">
+                                        <li class="breadcrumb-item"><a class="link-primary" href="#schedule-{{ scheduleId }}">{{ schedule.GetName()|escape_once }}</a></li>
+                                        {% if ResourceTypes[typeId] is defined %}
+                                            <li class="breadcrumb-item"><a class="link-primary" href="#schedule-{{ scheduleId }}-type-{{ typeId }}">{{ ResourceTypes[typeId].Name()|escape_once }}</a></li>
+                                        {% endif %}
+                                    </ol>
+                                </nav>
+                            {% endif %}
+                            <h2 class="h4" id="resource-{{ resourceId }}-name">{{ resource.GetName()|escape_once }}</h2>
+                            <div class="check-badges d-flex flex-wrap align-items-center gap-2 mb-3">
+                                {{ check.status(resource, StatusReasons) }}
+                                {% if resource.GetRequiresApproval() %}
+                                    <span class="badge text-bg-warning">{{ translate('RequiresApproval') }}</span>
+                                {% endif %}
+                            </div>
+                            <dl class="check-details row small mb-0">
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('ResourceId') }}</dt>
+                                <dd class="col-sm-8">{{ resourceId }}</dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('Description') }}</dt>
+                                <dd class="col-sm-8">{{ resource.HasDescription() ? resource.GetDescription()|sanitize_rich_text : translate('NoDescriptionLabel') }}</dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('Location') }}</dt>
+                                <dd class="col-sm-8">{{ resource.HasLocation() ? resource.GetLocation()|escape_once : translate('NoLocationLabel') }}</dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('Contact') }}</dt>
+                                <dd class="col-sm-8">{{ resource.HasContact() ? resource.GetContact()|escape_once : translate('NoContactLabel') }}</dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('ResourceAdministrator') }}</dt>
+                                <dd class="col-sm-8">{{ AdminGroups[resource.GetAdminGroupId()] is defined ? AdminGroups[resource.GetAdminGroupId()].Name|escape_once : translate('None') }}</dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('ResourceColor') }}</dt>
+                                <dd class="col-sm-8">
+                                    {% if resource.HasColor() %}
+                                        <span class="d-inline-flex align-items-center gap-2">{{ check.color(resource) }}{{ resource.GetColor()|escape_once }}</span>
+                                    {% else %}
+                                        {{ translate('None') }}
+                                    {% endif %}
+                                </dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('ResourceGroups') }}</dt>
+                                <dd class="col-sm-8">
+                                    {% set groupNames = [] %}
+                                    {% for groupId in resource.GetResourceGroupIds() %}
+                                        {% if ResourceGroups[groupId] is defined %}
+                                            {% set groupNames = groupNames|merge([ResourceGroups[groupId].name]) %}
+                                        {% endif %}
+                                    {% endfor %}
+                                    {{ groupNames is empty ? translate('None') : groupNames|join(', ')|escape_once }}
+                                </dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('Notes') }}</dt>
+                                <dd class="col-sm-8">{{ resource.HasNotes() ? resource.GetNotes()|sanitize_rich_text : translate('NoNotesLabel') }}</dd>
+                                <dt class="col-sm-4 text-body-secondary">{{ translate('Public') }}</dt>
+                                <dd class="col-sm-8">
+                                    {% if resource.GetIsCalendarSubscriptionAllowed() %}
+                                        {% set displayUrl = (ScriptUrl ?? '') ~ '/' ~ constant('Pages::DISPLAY_RESOURCE') ~ '?' ~ constant('QueryStringKeys::RESOURCE_ID') ~ '=' ~ resource.GetPublicId() %}
+                                        <a class="link-primary text-break" href="{{ displayUrl }}">{{ displayUrl }}</a>
+                                        <br>{{ translate('PublicId') }}: <span class="fw-bold">{{ resource.GetPublicId() }}</span>
+                                    {% else %}
+                                        {{ translate('None') }}
+                                    {% endif %}
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <h3 class="h6 fw-bold mt-4">{{ translate('ReservationRules') }}</h3>
+                    <div class="check-rules row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3 small">
+                        <div class="col">
+                            <h4 class="h6 small fw-bold text-body-secondary mb-1">{{ translate('Duration') }}</h4>
+                            <ul class="list-unstyled mb-0">
+                                <li>{{ resource.HasMinLength() ? translate('ResourceMinLength', [resource.GetMinLength()]) : translate('ResourceMinLengthNone') }}</li>
+                                <li>{{ resource.HasMaxLength() ? translate('ResourceMaxLength', [resource.GetMaxLength()]) : translate('ResourceMaxLengthNone') }}</li>
+                                <li>{{ resource.HasBufferTime() ? translate('ResourceBufferTime', [resource.GetBufferTime()]) : translate('ResourceBufferTimeNone') }}</li>
+                                <li>{{ resource.GetAllowMultiday() ? translate('ResourceAllowMultiDay') : translate('ResourceNotAllowMultiDay') }}</li>
+                            </ul>
+                        </div>
+                        {% if CreditsEnabled ?? false %}
+                            <div class="col">
+                                <h4 class="h6 small fw-bold text-body-secondary mb-1">{{ translate('Credits') }}</h4>
+                                <ul class="list-unstyled mb-0">
+                                    <li>{{ translate('CreditUsagePerSlot', [resource.GetCreditsPerSlot()]) }}</li>
+                                    <li>{{ translate('PeakCreditUsagePerSlot', [resource.GetPeakCreditsPerSlot()]) }}</li>
+                                </ul>
+                            </div>
+                        {% endif %}
+                        <div class="col">
+                            <h4 class="h6 small fw-bold text-body-secondary mb-1">{{ translate('Capacity') }}</h4>
+                            <ul class="list-unstyled mb-0">
+                                <li>{{ resource.HasMaxParticipants() ? translate('ResourceCapacity', [resource.GetMaxParticipants()]) : translate('ResourceCapacityNone') }}</li>
+                            </ul>
+                        </div>
+                        <div class="col">
+                            <h4 class="h6 small fw-bold text-body-secondary mb-1">{{ translate('Access') }}</h4>
+                            <ul class="list-unstyled mb-0">
+                                <li>{{ resource.HasMinNoticeAdd() ? translate('ResourceMinNotice', [resource.GetMinNoticeAdd()]) : translate('ResourceMinNoticeNone') }}</li>
+                                <li>{{ resource.HasMinNoticeUpdate() ? translate('ResourceMinNoticeUpdate', [resource.GetMinNoticeUpdate()]) : translate('ResourceMinNoticeNoneUpdate') }}</li>
+                                <li>{{ resource.HasMinNoticeDelete() ? translate('ResourceMinNoticeDelete', [resource.GetMinNoticeDelete()]) : translate('ResourceMinNoticeNoneDelete') }}</li>
+                                <li>{{ resource.HasMaxNotice() ? translate('ResourceMaxNotice', [resource.GetMaxNotice()]) : translate('ResourceMaxNoticeNone') }}</li>
+                                <li>{{ resource.GetRequiresApproval() ? translate('ResourceRequiresApproval') : translate('ResourceRequiresApprovalNone') }}</li>
+                                <li>{{ resource.GetAutoAssign() ? translate('ResourcePermissionAutoGranted') : translate('ResourcePermissionNotAutoGranted') }}</li>
+                                <li>{{ resource.IsCheckInEnabled() ? translate('RequiresCheckInNotification') : translate('NoCheckInRequiredNotification') }}</li>
+                                {% if resource.IsAutoReleased() %}
+                                    <li>{{ translate('AutoReleaseNotification', [resource.GetAutoReleaseMinutes()]) }}</li>
+                                {% endif %}
+                                <li>{{ resource.GetAllowConcurrentReservations() ? translate('ResourceConcurrentReservations', [resource.GetMaxConcurrentReservations()]) : translate('ResourceConcurrentReservationsNone') }}</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-0">
+                        {% if schedule %}
+                            <div class="col-12">
+                                <h3 class="h6 fw-bold">{{ translate('NextReservableSlot') }}</h3>
+                                {% if Occupancy[resourceId] is defined %}
+                                    {% set occupancy = Occupancy[resourceId] %}
+                                    <p class="check-next fw-semibold mb-1">{{ check.nextSlot(occupancy, resource, DayNames, Path ?? '') }}</p>
+                                    <p class="small text-body-secondary mb-3">{{ translate('NextReservableSlotNote') }}</p>
+                                    <div class="check-today mb-3">
+                                        <p class="small fw-bold mb-1">{{ translate('TodaysOccupancy') }}</p>
+                                        {{ check.busy(occupancy.busy) }}
+                                    </div>
+                                {% endif %}
+                                <a class="check-back btn btn-outline-secondary btn-sm" href="#schedule-{{ scheduleId }}"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>{{ translate('BackToX', [schedule.GetName()|escape_once]) }}</a>
+                            </div>
+                        {% endif %}
+                        {% if ResourceAttributes[resourceId] is defined and ResourceAttributes[resourceId] is not empty %}
+                            <div class="col-12 col-xl-6">
+                                <h3 class="h6 fw-bold">{{ translate('CustomAttributes') }}</h3>
+                                <dl class="check-attributes row small mb-0">
+                                    {% for item in ResourceAttributes[resourceId] %}
+                                        <dt class="col-sm-4 text-body-secondary">{{ item.attribute.Label()|escape_once }}</dt>
+                                        <dd class="col-sm-8">{{ item.display is not null ? item.display|escape_once : translate('NoValueSet') }}</dd>
+                                    {% endfor %}
+                                </dl>
+                            </div>
+                        {% endif %}
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</div>
